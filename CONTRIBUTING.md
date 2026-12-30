@@ -1,6 +1,6 @@
-# Contributing to M-Realistic Game
+# Contributing to M-Game Studio
 
-[Report an issue](https://github.com/marcusD12/M-Realistic-Game/issues/new) with the plugin version, platform, engine or browser, steps to reproduce, expected result and actual result. Remove personal data from logs.
+[Report an issue](https://github.com/marcusD12/M-Game-Studio/issues/new) with the plugin version, platform, engine or browser, steps to reproduce, expected result and actual result. Remove personal data from logs.
 
 For spatial audio, include the cue, direction, distance, obstruction and playback device. For visuals, submit paired captures at the same camera pose and exposure. Include frame times and hardware if reporting performance.
 

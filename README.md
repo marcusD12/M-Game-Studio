@@ -1,10 +1,10 @@
-# M-Realistic Game
+# M-Game Studio
 
 A Codex plugin for building and testing original 3D games. Its 100 skills cover scene planning, camera work, animation, lighting, gameplay checks and spatial sound.
 
 ![Rescue Creek scene from version 12](media/creek.jpg)
 
-**[Download 12.0.0](https://github.com/marcusD12/M-Realistic-Game/raw/refs/heads/main/versions/12.0.0.zip)** · [All versions](HISTORY.md) · [Listen to Rescue Creek](media/Creek-12.mp3) · [Contribute](CONTRIBUTING.md)
+**[Download 12.0.0](https://github.com/marcusD12/M-Game-Studio/raw/refs/heads/main/versions/12.0.0.zip)** · [All versions](HISTORY.md) · [Listen to Rescue Creek](media/Creek-12.mp3) · [Contribute](CONTRIBUTING.md)
 
 ## Try the sound first
 
