@@ -1,0 +1,16 @@
+{
+  "stages": [
+    {
+      "id": "A",
+      "attempts": 20,
+      "failures": 2
+    },
+    {
+      "id": "B",
+      "attempts": 20,
+      "failures": 14
+    }
+  ],
+  "min_attempts": 10,
+  "jump": 0.25
+}

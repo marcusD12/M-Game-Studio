@@ -1,0 +1,18 @@
+{
+  "matches": [
+    {
+      "seats": [
+        "A",
+        "B"
+      ],
+      "winner": "A"
+    },
+    {
+      "seats": [
+        "B",
+        "A"
+      ],
+      "winner": null
+    }
+  ]
+}

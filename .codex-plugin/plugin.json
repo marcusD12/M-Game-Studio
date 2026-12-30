@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Build an original 3D scene, render a camera move and review it against my reference.",
+      "Run the local multiplayer lab and explain each failure.",
+      "Compare frame pacing, Arabic UI and controller behavior across builds."
+    ],
+    "developerName": "marcus D12",
+    "displayName": "Realistic Game",
+    "longDescription": "Create original 3D games and cinematic renders, inspect scene geometry and verify playable rounds. Preserve creative direction and approved features. Separate simulation results from human playtests and hardware validation.",
+    "shortDescription": "Game development and QA",
+    "capabilities": []
+  },
+  "name": "realistic-game",
+  "version": "12.0.0",
+  "description": "Create original 3D games and cinematic renders, inspect scene geometry and verify playable rounds.",
+  "author": {
+    "name": "marcus D12"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

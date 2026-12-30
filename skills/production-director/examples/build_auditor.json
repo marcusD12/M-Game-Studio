@@ -1,0 +1,14 @@
+{
+  "required": [
+    "bin/game.exe",
+    "data/scene"
+  ],
+  "packaged": [
+    "bin/game.exe",
+    "DATA/scene",
+    "debug.pdb"
+  ],
+  "excluded_suffixes": [
+    ".pdb"
+  ]
+}

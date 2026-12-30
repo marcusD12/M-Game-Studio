@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm walk • Realistic Game 10.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1414;color:#edf0e7;font:14px/1.5 system-ui,sans-serif}
+main{width:min(100%,1600px,calc((100vh - 150px)*1.6));min-width:min(100%,660px);margin:2vh auto 0}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:0 12px 12px}strong{font-weight:640;font-size:19px;letter-spacing:-.4px}
+small{font-size:11px;letter-spacing:1.55px;color:#c9b188}#read{margin-left:auto;color:#b9d1c5;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;aspect-ratio:8/5;background:#162223}
+footer{padding:14px 12px 6px;justify-content:space-between}
+button,select{font:inherit;border:1px solid #435350;background:#192321;color:#f4f2e7;padding:7px 12px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:#e7b666}button:disabled,select:disabled{opacity:.5;cursor:default}
+#test{color:#121e1b;background:#efb761;border-color:#efb761;font-weight:600}
+#log{margin:5px 12px 12px;color:#aec4b9;font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:680px){main{margin:10px auto}small{display:none}.row,footer{gap:7px}button,select{font-size:12px}}
+</style></head>
+<body><main><header><strong>Storm walk</strong><small>REALISTIC GAME &nbsp; / &nbsp; 10.5</small><span id="read">Preparing geometry…</span></header>
+<canvas id="view" width="1280" height="800" aria-label="Animated 3D walk through a rainy conifer forest"></canvas>
+<footer><div class="row"><button id="play" disabled>Pause</button><button id="restart" disabled>Restart</button><select id="size" aria-label="Internal render size" disabled><option value="800">800 × 500</option><option value="1280" selected>1280 × 800</option><option value="1600">1600 × 1000</option><option value="1920">1920 × 1200</option></select>
+<select id="quality" aria-label="Reflection setting" disabled><option value="1">Scene reflections</option><option value="0">Sky reflections</option></select></div>
+<div class="row"><button id="test" disabled>Run benchmark</button><button id="save" disabled>Save results</button></div></footer>
+<div id="log" role="status">Keep this tab visible during measurement. Each run follows the same eight-second route three times after warm-up.</div>
+</main><script src="./shot.js"></script><script src="./walk.js"></script></body></html>

@@ -1,0 +1,7 @@
+{"schema":1,"build":"synthetic-02","scenario":"Interruption and return","checks":[
+{"tool":"journey","data":{"initial":"play","transitions":{"play":{"disconnect":"paused"},"paused":{"rejoin":"play"}},"events":[{"action":"disconnect","observed":"paused"},{"action":"rejoin","observed":"play"}],"final":"play"}},
+{"tool":"recovery","data":{"fields":["round","items"],"pairs":[{"continuous":{"round":2,"items":[1]},"reloaded":{"round":2,"items":[1]}}]}},
+{"tool":"network","data":{"sent":{"a":0,"b":10},"received":[{"id":"a","ack_ms":34},{"id":"b","ack_ms":49}]},"limits":{"unacknowledged_fraction":0}},
+{"tool":"quality","data":{"criteria":[{"name":"inventory","weight":50,"rating":4,"evidence":"synthetic pair"},{"name":"enjoyment","human_required":true,"weight":50,"rating":null}]}},
+{"tool":"memory","data":{"resident_mb":[42,48,44]},"limits":{"growth_mb":5}}
+]}

@@ -1,0 +1,93 @@
+# Realistic Game 10.5 • local operations
+
+Run from the game-director directory of the fully materialized plugin. Keep all sibling skills at their packaged paths. Use Python 3.10+ without optimization. The suite reads only named evidence, runs packaged checks and writes a new output directory. Review any external project before running its code. Use a disposable copy for tests. The lab starts only the included Godot scripts on IPv4 loopback. A cloud client that exposes only instructions cannot run the scripts without a local copy. Do not claim engine access based on a file marker.
+
+## Commands
+- python scripts/verify.py runs numerical, scenario and regression fixtures without loading a game.
+- python scripts/director.py scan PATH_TO_PROJECT --out inventory-01 lists project markers, top-level declared package names and asset counts. It does not install or inspect the contents of dependencies.
+- python scripts/director.py lab --repeat 3 --out lab-01 runs 18 four-process sessions and one input probe. Requires godot or godot4 for Godot 4.x. The local fixture injects duplicate host grants and a client fault. A pass means the expected fault classification was observed. It does not prove a user's multiplayer game works.
+- python scripts/director.py simulate --seed 6 --out sim-01 exercises a synthetic input ownership model. It has no access to the game.
+- python scripts/director.py suite examples/round.json --out round-01 evaluates supplied records.
+- python scripts/director.py suite examples/recovery.json --out recovery-01 checks interruption, save continuation, network acknowledgements, evidence coverage and memory.
+- blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/blender_inventory.py -- inventory.json inspects the default scene. To inspect an authorized copy put its .blend path after --disable-autoexec before --python-exit-code. Output lists source triangles, UV sets, transforms, material slots and missing external images. This excludes evaluated modifiers and licensing.
+
+Open dashboard.html in the new directory to filter and expand the checks. results.json contains schema, toolkit, scenario and check rows in [name,status,evidence] order. Exit 2 indicates blocked or incomplete evidence. Exit 1 indicates at least one failure without an incomplete check. Exit 0 means no such issues. A measured result has no acceptance threshold. Never use exit 0 as general release approval. Legacy utilities retain their original CLI behavior.
+
+## Evidence contract
+Use one suite per build and scenario. Name checks with tool plus file (relative JSON under the suite root) or inline data. Numeric top-level report values can have inclusive upper limits through limits. Require nonempty checks. Keep logs pseudonymous and omit private text, credentials and voice. Use stable IDs as strings. Normalize only fields with known units and types. Keep original logs for diagnosis. Separate incomplete from failure. Mark irrelevant checks outside the suite with a reason.
+
+Tools accept the 10 existing JSON analyzer stems and their sibling examples. Additional tools:
+- trace consumes events (array of the game-regression trace objects). timing consumes csv (relative CSV path per player-frustration).
+- round is specific to the included one-point finish test. It checks all four roles, integer points 0–1000, r1, award history and final score. For real projects use independent approved rules, tie policy and event IDs. Do not use this fixture as a generic oracle.
+- controllers, graph, localization, journey, recovery, memory, network and quality have input examples in the two suites. Use seeds with maps containing graphs identified by seed. Graph keys are reusable, objectives checked individually and states capped at 50,000 per start. Require engine clearance checks separately. Journey returns the failing prefix, not a mathematically minimal reproducer. Network IDs refer to sends and acknowledgements on the same monotonic clock in milliseconds. Close the observation window before evaluating unacknowledged packets. Memory growth alone cannot diagnose leaks.
+- image accepts baseline and current local image paths, optional region [left,top,right,bottom] in pixels (exclusive right and bottom), tolerance (0–255 per channel) and max_fraction (0–1). Use Pillow. Capture the same camera and resolution. Protect small HUD regions independently. Never auto-approve a new reference.
+- asset accepts file for a local PNG, JPEG, WebP (Pillow), PCM WAV, GLB or glTF. Header and inventory checks do not replace full Khronos validation. Run only on trusted, size-bounded assets.
+- localization accepts optional bounds array containing id, text_width, width, text_height, height. Compare named placeholders and actual text measurements. Manually check mixed Arabic, numbers and player names for joining and direction. Pseudo-localization catches expansion only.
+- quality uses the supplied weighting, scores 0–4 and evidence labels. Set required and minimum on mandatory criteria. Missing human evidence cannot be replaced with bots. Do not certify a release from the weighted subtotal.
+
+## Routing evaluation
+python scripts/routing.py emits 800 starter cases to stdout. Capture the output as JSON. These are templates derived from descriptions, not an independent benchmark. Replace paraphrases with real held-out user phrasings before evaluating a host. Never expose expected answers to the evaluated agent. Feed a separate JSON object mapping case IDs to observed workflow name arrays via --observed FILE. Exact-match scoring is diagnostic only. Grade file scope, side effects, actual outcomes and skipped tasks separately. Never run real edits on a live project as a routing test.
+
+## Further references
+https://developers.openai.com/blog/eval-skills
+https://json-schema.org/understanding-json-schema/reference/numeric
+https://docs.godotengine.org/en/stable/classes/class_json.html
+https://docs.godotengine.org/en/stable/classes/class_input.html
+https://hypothesis.readthedocs.io/en/latest/stateful.html
+https://github.com/KhronosGroup/glTF-Validator
+
+## Integrated 3D evidence
+Run scene-realism/scripts/scene_check.py inside Blender as described in visual-production.md. Place the resulting JSON, capture folders and suite file under a common evidence directory. Example
+
+```json
+{"schema":1,"build":"candidate","scenario":"matched","checks":[{"tool":"scene3d","file":"check.json"},{"tool":"paired_render","data":{"pairs":[{"frame":13,"before":"old/0013.png","after":"revised/0013.png"}]}},{"tool":"sequence","data":{"frames":["revised/0001.png","revised/0038.png","revised/0075.png"]}}]}
+```
+
+Add environment, timing and gameplay records from the same build when available. Run director.py suite and review each row independently. Scene warnings fail structural review and need human inspection, including possible false alarms for instances. Missing evidence remains blocked or incomplete. Clean structure is measured only. Never infer FPS, quality or temporal stability from sampled stills. Compare raw renders at fixed sampling and camera. Also feed an identical source into both cleanup versions. Use warmup and repeated alternating trials. Record median, device and limits. Shared box meshes require making a single-user copy before unique mesh edits. Palm leaf batches retain per-tree variation.
+
+## 10.4 stability
+Run python scripts/stability_test.py with assertions enabled. Invalid controller identifiers give incomplete evidence. Use nonnegative integer IDs or trimmed nonempty strings, consistently typed, and an integer expected_count. Supply the correct seat on join and action. Check real devices separately.
+Localization compares common printf types, precision, positional indices and brace fields. Automatic positions retain order. Named or explicitly numbered fields may move. Escape literal percent signs as %% in format strings. Review ICU, custom templates, rich text and RTL rendering in the target application manually.
+
+Use inclusive minimums for higher-is-better metrics and maximums for lower-is-better metrics. The legacy limits key remains an alias for maximums. Quality coverage uses 0–1 and assessed_percent uses 0–100. Quality score and coverage ceilings now return incomplete. Replace old ceilings with explicit minimums. A partial weighted score needs an explicit coverage floor for threshold evaluation. Require coverage 1 for full review. Missing mandatory evidence blocks a result. A measured result has no passing threshold. No automation verifies the authenticity of supplied evidence.
+Example check
+
+```json
+{"tool":"quality","data":{"criteria":[{"name":"lighting","weight":1,"rating":3,"evidence":"fixture"}]},"minimums":{"assessed_percent":90,"coverage":1}}
+```
+
+This fixture scores 75 and must fail. Preserve failed attempts and rerun into a fresh output directory after fixing evidence. Recheck the affected path and any dependent checks.
+
+## 10.4 integrated review
+Read scene-realism/references/visual-production.md in the adjacent skill for camera and subject conventions. A scene3d record with art_review notes remains measured even when numerical ceilings are met. Inspect the flags and retain all failures. Use separate quality criteria for silhouette, surface detail, lighting, motion coherence and timing. Give each a unique name. For final approval use required and human_required with a score floor, full coverage and actual reviewer evidence. Keep technical checks separate and never promote measured, incomplete or blocked to artistic approval. Old structural reports without settings or motion remain readable and give no evidence for those topics.
+
+## Forest replay validation in 10.4
+
+Run python scripts/forest_test.py with Pillow installed. Its fixture() returns example synthetic input. For real footage supply measured runs through a suite job {"tool":"forest_replay","file":"record.json"}. Keep files under the suite directory. Never substitute fixture values for measured evidence.
+
+- Provide integer first, count and fps, a finite nonnegative slip_limit_m chosen for the project, six ordered inclusive [start,end] pairs in wipes and a runs object. Each wipe spans 21 intervals at 30 fps or 42 at 60. Each run must cover the entire range in order. Keys are plain, forest, textures, sky, rain, fog, grade. Each frame has integer frame and layers, an ordered cumulative array excluding plain. For example the textures layer list is ["forest","textures"].
+- Store camera as 16 world matrix values, root as three world coordinates, vfov in degrees and pose as a nonempty signature derived from evaluated joint transforms. Quantize consistently before export. Copying expected metadata defeats the check. Measure each pass independently. Feet are an object keyed L and R, each with boolean down and wet and a three-value point in meters. Use a stable planted anchor on static ground. Start before the first landing. Record both feet landing and at least one wet contact. splashes lists sides starting an effect on this frame. Emit once at each wet touchdown from the rain pass onward. Compare each stance against its initial position. Bone roll and moving platforms require separate analysis.
+- Optional pixels contains six arrays in wipe order. Supply one object per frame including both ends with frame, before, after and output. Use distinct lossless RGB files, identical dimensions, a left-to-right linear cut and integer band_px for the glow half-width under 10 percent of frame width. Inspect the luminous line, source content and encoded playback manually. Zero pixel_frames means only metadata was supplied. Missing evidence is incomplete. A measured outcome alone cannot certify stability.
+- paired_render now accepts first and count together for ordered consecutive coverage. Without them the result covers samples only. Review missing frames, contact errors and stage leaks before accepting any comparison.
+
+For the original benchmark, see ../../scene-realism/references/storm-study.md for offline capture and full-frame checks. Explicitly label the shared transform stream. The wipe check measures boundary matching. It cannot certify the renderer, character or artistic quality.
+
+## 10.5 walking and browser evidence
+
+Use walk_mechanics on contacts.json from the upgraded shot or assess.py after reopening it. It checks actual separation of adjacent bones, the nearest cloth ring to the joint, knee direction, support-point clearance, root pinning and upper branch motion. The supplied limits apply to this shot. A remaining tread-depth note keeps the result measured until reviewed. Never interpret a small support-point error as full sole contact.
+
+Use browser_pacing on the JSON exported by the 10.5 benchmark. The validator recomputes percentiles from raw browser intervals, rejects malformed or contradictory summaries, and marks software or insufficient coverage incomplete. GPU timings are optional. If the device or browser did not provide them, a separate GPU threshold cannot pass. Compare repeated runs per mode on the same renderer, power state, resolution and route.
+
+Example job in a schema 1 suite
+
+    {"schema":1,"build":"10.5.0","scenario":"Forest walking route","checks":[{"file":"contacts.json","tool":"walk_mechanics"},{"file":"capture.json","tool":"browser_pacing"}]}
+
+Run python scripts/field_test.py for synthetic controls. Do not treat generated traces or a valid JSON schema as hardware evidence.
+
+## Character skin and route compatibility
+
+Read ../../scene-realism/references/character-replacement.md for the two Blender exports. Use character_skin with a skin_probe.py file. The report identifies the largest edge extension and its frame, the maximum compression, influence count, invalid sums and missing weights. A project may use the following schema 1 check for a four-influence 80-frame shot.
+
+    {"tool":"character_skin","file":"skin-report.json","minimums":{"frames":80},"maximums":{"max_influences":4,"peak_extension_mm":20}}
+
+Review the ground file separately. The browser_pacing validator recognizes the 10.6 creek-ranger route with 80 poses and requires coverage of at least 75 distinct poses in addition to the general timing checks. The original 10.5 route keeps its 240 poses and previous thresholds. Do not reuse the original walk_mechanics thresholds for a partial shot. Run scripts/skin_test.py and scripts/field_test.py for regression controls.

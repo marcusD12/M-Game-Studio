@@ -1,0 +1,21 @@
+---
+name: environmental-storytelling
+description: "Communicate story through places, objects and contextual reactions."
+---
+# environmental storytelling
+
+For game worlds, demonstrations, stills and cinematics use actual 3D geometry, materials, light and camera perspective, including stylized projects. Never substitute flat illustration, sprites or image warping for a 3D scene. Follow ../scene-realism/references/visual-production.md whenever producing visuals.
+
+For environmental life, weather continuity or microscopic realism open ../game-director/references/life.md. Bind shared inputs to the scene and compare onset, persistence and recovery. Preserve the art direction.
+Before changing anything, identify the player's goal and preserve approved behavior. Keep the project's voice and intentional difficulty. Prioritize a specific frustration or broken promise over generic polish. Never infer style from genre. For implementation verify the affected path, failure or cancel, and retry when applicable. State what was observed and what remains untested. Do not equate simulated review with human playtesting.
+
+Keep genre, art style, mood, perspective, physics, player count, network mode, fidelity, audience and production scope independent. Party, co-op and indie imply no visual style. Follow explicit choices, then existing art. If unspecified use reversible neutral placeholders and keep final style open. Preserve mixed styles and pixel art. Polish alone never authorizes restyling.
+
+## Apply
+Pick an event, who witnessed it and what remains. Place a cause, trace and consequence along different sight lines. Match wear and object placement to daily use. Keep navigation landmarks legible.
+
+## Verify
+Traverse backward and at speed. Ask what likely happened before giving lore. Remove decoration that obscures essential actions. Recheck after world-state changes.
+
+## Reference
+https://www.rockstargames.com/newswire/article/9k1248838o7545/Red-Dead-Redemption-2-VG247-Interview

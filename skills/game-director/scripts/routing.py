@@ -1,0 +1,35 @@
+"""Generate 800 starter cases or score recorded host choices. No model invocation."""
+import argparse,json,re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+def cases():
+    targets={}
+    for file in sorted(ROOT.glob('*/SKILL.md')):
+        line=next(x for x in file.read_text(encoding='utf8').splitlines() if x.startswith('description:'))
+        targets[file.parent.name]=line[12:].strip().strip('"')
+    names=list(targets)
+    for i,n in enumerate(names):
+        desc=targets[n];other=names[(i+37)%len(names)]
+        for kind,prompt,want in [
+         ('explicit',f'Use {n} for my project.',[n]),
+         ('goal',f'Help with this goal. {desc}',[n]),
+         ('context',f'For the current build, {desc} Keep the existing art.',[n]),
+         ('ambiguous',f'Which workflow would you consider for this issue? {desc}',[n]),
+         ('combined',desc+' Also, '+targets[other],[n,other]),
+         ('negative',f'Count the letters in "{n}". Do not operate on a project.',[]),
+         ('mixed','ساعدني في هذه المهمة مع الحفاظ على أسلوب اللعبة. '+desc,[n]),
+         ('preserve',desc+' Do not change any approved input settings.',[n])]:
+            yield dict(id=n+'/'+kind,prompt=prompt,expected=want)
+def score(actual):
+    tests={t['id']:t for t in cases()}
+    if not isinstance(actual,dict) or not actual or set(actual)-set(tests):raise ValueError('unknown or empty case set')
+    errors=[]
+    for k,v in actual.items():
+        if not isinstance(v,list) or any(type(s)!=str for s in v):raise ValueError('expected workflow list')
+        if set(v)!=set(tests[k]['expected']):errors.append(dict(id=k,expected=tests[k]['expected'],selected=v))
+    return dict(total=len(tests),observed=len(actual),exact=len(actual)-len(errors),unrun=len(tests)-len(actual),mismatches=errors)
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--observed',type=Path)
+    args=p.parse_args()
+    print(json.dumps(score(json.loads(args.observed.read_text(encoding='utf8'))) if args.observed else list(cases()),ensure_ascii=True,indent=2))

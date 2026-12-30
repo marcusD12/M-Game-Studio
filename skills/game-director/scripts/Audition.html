@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field recordings · Spatial check</title>
+<style>body{background:#0d191b;color:#efe9dc;font:16px/1.6 system-ui;margin:9vh auto;max-width:760px;padding:20px}small{color:#f3bf78;letter-spacing:3px}h1{font-size:clamp(34px,6vw,60px);margin:14px 0}button{padding:12px 16px;margin:6px;border:1px solid #495d58;background:#15282a;color:inherit;border-radius:6px;font:inherit;cursor:pointer}button:hover,button:focus{border-color:#f3bf78}label{display:block;margin:20px 0}input{width:55%;accent-color:#e4b774;vertical-align:middle}output{color:#b1ccbf}a{color:#e4b774}</style>
+<small>REALISTIC GAME / 12.0</small><h1>Spatial sound check</h1>
+<p>Use headphones at a comfortable volume. Select a sound, then move its source and play it again. Each selection starts a fresh test.</p>
+<div id="bank"></div>
+<label>Left <input id="pan" type="range" min="-6" max="6" step=".1" value="-1"> Right</label>
+<label>Near <input id="dist" type="range" min="1" max="18" step=".1" value="2"> Far</label>
+<label>Clear <input id="wall" type="range" min="0" max="1" step=".05" value="0"> Behind wall</label>
+<button id="stop">Stop</button> <output id="report"></output><p><a href="index.html">Return to the trail</a></p>
+<script src="foley1.js"></script><script src="foley2.js"></script><script src="actor12.js"></script>
+<script>
+let ctx,ready,playId=0;const el=k=>document.getElementById(k);
+for(const [key,name] of Object.entries({idle:'Wolf breathing',footstep:'Boot step',aggro:'Warning growl',attack:'Lunge',hit:'Confirmed hit',death:'Fall',impact:'Wood impact'})){
+ const b=document.createElement('button');b.innerText=name;el('bank').append(b);
+ b.onclick=async()=>{if(!ctx){ctx=new AudioContext();ready=fieldVoices(ctx)}ctx.resume();let id=++playId;
+ const kit=await ready;if(id!==playId)return;kit.clear();let pos=[+el('pan').value,-.3,-el('dist').value];kit.emitter()(key,id,pos,{wall:+el('wall').value,confirmed:true});el('report').value=name+' · '+Math.hypot(...pos).toFixed(1)+' m'}
+}
+el('stop').onclick=async()=>{playId++;if(ready)(await ready).clear();el('report').value='Stopped'}
+</script>

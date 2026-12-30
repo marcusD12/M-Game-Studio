@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "required": [
+    "coins"
+  ],
+  "cases": [
+    {
+      "id": "migrate",
+      "expected": {
+        "coins": 5
+      },
+      "actual": {
+        "version": 2,
+        "coins": 4
+      }
+    }
+  ]
+}

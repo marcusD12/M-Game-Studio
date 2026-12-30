@@ -1,0 +1,7 @@
+{"schema":1,"build":"synthetic-01","scenario":"One point and a rematch","checks":[
+{"tool":"round","data":{"states":{"host":{"points":1,"round":"r1"},"c1":{"points":1.0,"round":"r1"},"c2":{"points":1,"round":"r1"},"c3":{"points":1,"round":"r1"}},"events":[{"tick":10,"round":"r1","event":"score","award":"finish"}]}},
+{"tool":"performance_analyzer","data":{"target_fps":60,"frame_ms":[10,10,40,40,10,10]},"limits":{"episode_count":1}},
+{"tool":"controllers","data":{"events":[{"event":"join","device":0,"seat":1},{"event":"leave","device":0},{"event":"join","device":2,"seat":1}],"expected_count":1}},
+{"tool":"localization","data":{"base":{"join":"{name} joined"},"translated":{"join":"انضم {name}"}}},
+{"tool":"graph","data":{"spawns":["A"],"goals":["C"],"keys":{"B":["door"]},"edges":{"A":[{"to":"B"}],"B":[{"to":"C","requires":["door"]}]}}}
+]}

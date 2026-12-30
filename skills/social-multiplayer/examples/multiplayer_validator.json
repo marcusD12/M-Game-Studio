@@ -1,0 +1,15 @@
+{
+  "peers": [
+    "host",
+    "guest"
+  ],
+  "ticks": [
+    {
+      "tick": 12,
+      "states": {
+        "host": "r2",
+        "guest": "r1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "path": "chair.glb",
+      "license": "",
+      "bytes": 4096
+    }
+  ],
+  "available": [
+    "chair.glb"
+  ],
+  "max_bytes": 2048
+}
