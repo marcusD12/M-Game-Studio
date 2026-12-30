@@ -1,0 +1,25 @@
+name: Bug report
+description: Help us reproduce a problem in a skill, demo or installation.
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: "12.0.0, Windows 11, Unity, game-camera"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the shortest prompt or sequence that triggers the problem. Remove credentials and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+      description: For audio issues include the cue, direction, distance and playback device.
+    validations:
+      required: true

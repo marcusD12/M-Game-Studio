@@ -1,0 +1,16 @@
+name: Studio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify releases, skill index and installation
+        run: python3 check.py
+      - name: Test the gameplay route
+        run: node skills/game-director/scripts/crossing_test.js
