@@ -10,7 +10,13 @@ A Codex plugin for building and testing original 3D games. Its 100 skills cover 
 
 *We created this Miami concept image with the M-Game Studio plugin.*
 
-In a playable game, the engine and its rendering features shape how lighting, reflections and shadows look. Asset quality, graphics settings and target hardware also affect how much detail you can keep at a smooth frame rate.
+![Neon Avenue — a gold sports car on a rain-slick boulevard beneath an elevated train and a holographic koi](media/neon-avenue.webp)
+
+**Neon Avenue · Gameplay visual target**
+
+Both images are concept art showing the visual quality we’re aiming for during gameplay. Actual graphics depend on the engine, assets, graphics settings and target hardware. On Neon Avenue, for example, the detail in the wet-road reflections and the number of pedestrians on screen will depend on what the game can render at your target frame rate.
+
+**Are third-party AI tools worth using for 3D assets?** They can save time on early prototypes and background props like street stalls and planters. Try one asset in your engine first. Include the time it takes to clean up the mesh, fix textures and test performance when deciding whether the tool is worth the cost. Check the asset’s license before shipping.
 
 **We’ll keep updating and improving M-Game Studio and adding new features.**
 
