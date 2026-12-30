@@ -2,11 +2,19 @@
 
 A Codex plugin for building and testing original 3D games. Its 100 skills cover scene planning, camera work, animation, lighting, gameplay checks and spatial sound.
 
-![Rescue Creek scene from version 12](media/creek.jpg)
+![M-Game Studio — an orange supercar on a rain-slick Miami street at sunset](media/miami-studio.webp)
+
+*We created this Miami concept image with the M-Game Studio plugin.*
+
+In a playable game, the engine and its rendering features shape how lighting, reflections and shadows look. Asset quality, graphics settings and target hardware also affect how much detail you can keep at a smooth frame rate.
+
+**We’ll keep updating and improving M-Game Studio and adding new features.**
 
 **[Download 12.0.0](https://github.com/marcusD12/M-Game-Studio/raw/refs/heads/main/versions/12.0.0.zip)** · [All versions](HISTORY.md) · [Listen to Rescue Creek](media/Creek-12.mp3) · [Contribute](CONTRIBUTING.md)
 
 ## Try the sound first
+
+![Rescue Creek scene from version 12](media/creek.jpg)
 
 Download and extract the [version 12 package](versions/12.0.0.zip). Open `skills/game-director/scripts/Audition.html` in a browser with Web Audio. Start at low volume with headphones. Play a footstep, move the source from left to right and play it again. Keep the direction fixed and increase the wall control to hear the obstruction filter.
 
