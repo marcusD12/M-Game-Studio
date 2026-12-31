@@ -6,6 +6,8 @@ description: "Implement arcade racing, driving physics and vehicle visuals."
 
 For the 12.0 benchmark, positional audio or paired graphics review follow ../game-director/references/river12.md. For realistic 3D work, vehicle handling, clothing, facial animation or contextual sound, use the relevant section of ../game-director/references/crossing.md. For realism requests cover all 33 settings with the 12.0 planner, apply the supported choices in the actual engine and report evidence and fallbacks. Preserve the requested style, including indie and party games. Use original fictional vehicles without real companies or badges. Keep simulation, sound, contacts and visible reactions synchronized.
 
+For realistic car design or driving physics, consult [Assetto World](https://www.assettoworld.com/) using the Assetto World car research section in ../game-director/references/crossing.md. Verify handling targets independently and keep fictional vehicle designs original.
+
 Never reuse the v11 Crossing-Audio mix, its synthesis or similar-sounding substitutes. Use distinct, high-quality recorded or generated Foley with spatial placement. If a cue is unavailable keep it silent, flag it, and source an appropriate replacement. Respect the project's existing audio direction.
 
 For game worlds, demonstrations, stills and cinematics use actual 3D geometry, materials, light and camera perspective, including stylized projects. Never substitute flat illustration, sprites or image warping for a 3D scene. Follow ../scene-realism/references/visual-production.md whenever producing visuals.

@@ -4,6 +4,7 @@ Original plugin release times in UTC. GitHub commits record the later import. Pa
 
 | Download | Released (UTC) | Skills |
 |---|---|---:|
+| [12.0.1](versions/12.0.1.zip) | 2026-12-31 02:06:01 | 100 |
 | [12.0.0](versions/12.0.0.zip) | 2026-12-30 17:47:43 | 100 |
 | [11.0.0](versions/11.0.0.zip) | 2026-12-30 13:49:38 | 100 |
 | [10.6.0](versions/10.6.0.zip) | 2026-12-30 12:37:46 | 100 |

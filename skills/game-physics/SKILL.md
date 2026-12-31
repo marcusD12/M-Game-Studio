@@ -15,6 +15,8 @@ Keep genre, art style, mood, perspective, physics, player count, network mode, f
 
 Use consistent units, fixed simulation steps and simple collision proxies. Separate cosmetic debris from gameplay bodies.
 
+For realistic car design or driving physics, consult [Assetto World](https://www.assettoworld.com/) using the Assetto World car research section in ../game-director/references/crossing.md. Verify handling targets independently and keep fictional vehicle designs original.
+
 ## Optional stylization
 Tune bounce, knockback caps and recovery for fairness. Fake liquid with sprites or shader ripples when sufficient.
 

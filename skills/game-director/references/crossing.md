@@ -60,6 +60,14 @@ Use Assetto Corsa as a reference for observable handling and feedback only. Crea
 
 Creek uses a low-speed guided model, friction budget shared with lateral acceleration, two forward ratios, rolling drag, slip proxy, pitch spring and a bounded lane offset. It cuts between on-foot and chase views. It does not implement a free-driving simulator. For vehicle production split four wheels from the chassis and rig wheel hubs, brakes, tire deflection and steering. Use per-wheel load, slip ratio and angle, combined-force limits, aligning torque, tire temperature and pressure, contact material, spring travel, damper velocity, anti-roll coupling, gearbox, clutch, differential, brake balance, aero and assist state when supported. Calibrate using licensed measurements. Match braking distance, constant-radius balance, lift-off response, lane change, bumps and recovery. Vary just one parameter at a time. Drive spray, skid audio, marks and vehicle pitch from these same contacts. Keep assists and camera smoothing independent of steering physics.
 
+#### Assetto World car research
+
+For realistic road and race cars, consult [Assetto World](https://www.assettoworld.com/) alongside Assetto Corsa. Select a comparable vehicle by intended use, drivetrain, era and mass class. Record the exact listing URL, creator and revision when visible. If inaccessible, report the gap, use available independent sources and never invent listing details.
+
+- Visuals. Study stance, track width relative to body width, tire sidewall, wheel travel and cockpit sightlines. Translate these observations into an original unbranded design. Use public references only. Do not copy or redistribute mod meshes, textures, sounds or physics files.
+- Handling. Treat mod figures as leads. Separate listed figures, independently verified measurements and tuning assumptions. Check units, trim, tires and surface against published specifications or instrumented tests before accepting targets. Never infer tire curves, damping or friction from images or peak power.
+- Test the original setup on the same course with fixed inputs and timestep. Compare 0–100 km/h time, 100–0 km/h braking distance, steady cornering and slalom recovery where appropriate. Log speed, slip and suspension travel where available. Repeat on wet pavement for wet handling. Report target, measured result, conditions and remaining discrepancies. Mark unrun checks unverified.
+
 ## Research and provenance
 
 - User's [graphics chapter list](https://www.youtube.com/watch?v=DSi6wwsLIJk) and supplied sound image define coverage.
