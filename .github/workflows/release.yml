@@ -1,0 +1,75 @@
+name: Publish Studio release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'versions/*.zip'
+      - 'plugin.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 check.py
+      - run: node skills/game-director/scripts/crossing_test.js
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish verified plugin package and verify public asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(jq -er '.version' plugin.json)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$v"
+          zip="versions/$v.zip"
+          target=$(git log -1 --format=%H -- "$zip")
+          test -n "$target"
+          test "$(git show "$target:plugin.json" | jq -r .version)" = "$v"
+          sha=$(sha256sum "$zip" | cut -d' ' -f1)
+          grep -Fx "$sha  $zip" SHA256SUMS
+          cp "$zip" "M-Game-Studio-$v.zip"
+          asset="M-Game-Studio-$v.zip"
+          sha256sum "$asset" > "$asset.sha256"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            if git show-ref --verify --quiet "refs/tags/$tag"; then
+              echo "Tag already exists. Review before publishing."
+              exit 1
+            fi
+            {
+              echo "Download **$asset** below for the standalone plugin. The source archives include the full repository."
+              echo
+              if [[ "$v" == 12.0.1 ]]; then
+                echo "Adds Assetto World research guidance and repeatable vehicle handling checks. No third-party car mods are included."
+              else
+                git log -1 --format=%s "$target"
+              fi
+              echo
+              echo "[Release history](https://github.com/$GITHUB_REPOSITORY/blob/$tag/HISTORY.md) · [Installation](https://github.com/$GITHUB_REPOSITORY/blob/$tag/docs/installation.md)"
+              echo
+              echo "SHA-256 \`$sha\`"
+            } > "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" "$asset" "$asset.sha256" --target "$target" --title "M-Game Studio $v" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release view "$tag" --json isDraft,isPrerelease,url | jq -e 'select(.isDraft == false and .isPrerelease == false) | .url'
+          gh release download "$tag" --pattern "$asset*" --dir "$RUNNER_TEMP/check"
+          cmp "$zip" "$RUNNER_TEMP/check/$asset"
+          cmp "$asset.sha256" "$RUNNER_TEMP/check/$asset.sha256"
