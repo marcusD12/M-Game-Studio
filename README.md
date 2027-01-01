@@ -20,11 +20,11 @@ Both images are concept art showing the visual quality we’re aiming for during
 
 **We’ll keep updating and improving M-Game Studio and adding new features.**
 
-**[Download 12.0.2](https://github.com/marcusD12/M-Game-Studio/raw/refs/heads/main/versions/12.0.2.zip)** · [All versions](HISTORY.md) · [Listen to Rescue Creek](media/Creek-12.mp3) · [Contribute](CONTRIBUTING.md)
+**[Download 12.0.3](https://github.com/marcusD12/M-Game-Studio/raw/refs/heads/main/versions/12.0.3.zip)** · [All versions](HISTORY.md) · [Listen to Rescue Creek](media/Creek-12.mp3) · [Contribute](CONTRIBUTING.md)
 
 The downloads badge counts GitHub release assets only. Direct ZIP downloads from this repository are excluded.
 
-**New in 12.0.2** · Clarify how skills coordinate shared work and select a lead for each task.
+**New in 12.0.3** · Strengthen evidence checks and test routes that reuse keys.
 
 ## Quick start
 
@@ -75,7 +75,7 @@ The skills guide development in your existing tools. Editor versions and package
 
 ![Rescue Creek scene from version 12](media/creek.jpg)
 
-Download and extract the [version 12 package](versions/12.0.2.zip). Open `skills/game-director/scripts/Audition.html` in a browser with Web Audio. Start at low volume with headphones. Play a footstep, move the source from left to right and play it again. Keep the direction fixed and increase the wall control to hear the obstruction filter.
+Download and extract the [version 12 package](versions/12.0.3.zip). Open `skills/game-director/scripts/Audition.html` in a browser with Web Audio. Start at low volume with headphones. Play a footstep, move the source from left to right and play it again. Keep the direction fixed and increase the wall control to hear the obstruction filter.
 
 The [15-second stereo mix](media/Creek-12.mp3) follows a listener past running water to a vehicle. The effects are generated. The interactive test uses HRTF panning, distance attenuation and filtering. The [technical notes](skills/game-director/references/river12.md) explain the event timing and the separate geometry needed for the full scene. The standalone audition works without that geometry.
 

@@ -49,21 +49,62 @@ def scan(root):
 
 def graph(d):
     from collections import deque
-    adj=d['edges'];keys=d.get('keys',{});goals=set(d['goals'])
-    if not goals or not d['spawns']:raise ValueError('missing goals or spawns')
+    def label(value):
+        if not isinstance(value,str) or not value.strip():
+            raise ValueError('expected a nonempty graph label')
+        return value
+    def labels(values):
+        if not isinstance(values,list):
+            raise ValueError('graph labels must be arrays')
+        for value in values:
+            label(value)
+        return values
+
+    # Check even unreachable branches so an early exit cannot hide malformed input.
+    spawns=labels(d['spawns'])
+    goals=set(labels(d['goals']))
+    adj=d['edges']
+    keys=d.get('keys',{})
+    if not goals or not spawns:raise ValueError('missing goals or spawns')
+    if not isinstance(adj,dict) or not isinstance(keys,dict):
+        raise ValueError('expected node maps for edges and keys')
+    pickups={label(node):frozenset(labels(items)) for node,items in keys.items()}
+    for node,edges in adj.items():
+        label(node)
+        if not isinstance(edges,list):raise ValueError('expected an edge array')
+        for edge in edges:
+            if not isinstance(edge,dict):raise ValueError('invalid edge')
+            label(edge.get('to'))
+            if 'requires' in edge:labels(edge['requires'])
+
     result=[]
-    for spawn in d['spawns']:
-        q=deque([(spawn,frozenset(),[spawn])]);seen=set();found={}
+    for spawn in spawns:
+        start=(spawn,pickups.get(spawn,frozenset()))
+        q=deque([start])
+        parents={start:None}
+        found={}
+        expanded=0
         while q:
-            loc,owned,path=q.popleft()
-            owned=owned.union(keys.get(loc,[]))
-            if (loc,owned) in seen:continue
-            seen.add((loc,owned))
-            if len(seen)>50000:raise ValueError('state budget exceeded')
-            if loc in goals:found.setdefault(loc,path)
-            for edge in adj.get(loc,[]):
-                if owned.issuperset(edge.get('requires',[])):
-                    q.append((edge['to'],owned,path+[edge['to']]))
+            state=q.popleft()
+            expanded+=1
+            if expanded>50000:raise ValueError('state budget exceeded')
+            loc,owned=state
+            if loc in goals and loc not in found:
+                # Store a path only for the first (shortest) arrival at each goal.
+                path=[]
+                cursor=state
+                while cursor is not None:
+                    path.append(cursor[0])
+                    cursor=parents[cursor]
+                found[loc]=path[::-1]
+                if len(found)==len(goals):break
+            for edge in adj.get(loc,()):
+                if not owned.issuperset(edge.get('requires',())):continue
+                dest=edge['to']
+                child=(dest,owned|pickups[dest] if dest in pickups else owned)
+                if child not in parents:
+                    parents[child]=state
+                    q.append(child)
         result.append(dict(spawn=spawn,paths=found,missing=sorted(goals-set(found))))
     return dict(ok=not any(r['missing'] for r in result),routes=result)
 
@@ -104,10 +145,19 @@ def controllers(d):
     if 'expected_count' in d and (type(d['expected_count'])!=int or d['expected_count']<0):raise ValueError('invalid expected count')
     def valid_id(x):
         return (type(x)==int and x>=0) or (type(x)==str and bool(x.strip()) and x==x.strip())
+    # JSON object keys stringify IDs. Reject ambiguous aliases across a whole trace,
+    # including disconnects, before a saved report can silently lose a binding.
+    id_types={'device':{},'seat':{}}
+    def remember(field,value):
+        prior=id_types[field].setdefault(str(value),type(value))
+        if prior is not type(value):
+            raise ValueError('ambiguous '+field+' ID at event '+str(i))
     if not d['events']:raise ValueError('empty input')
     for i,e in enumerate(d['events']):
         dev,kind=e['device'],e['event']
         if not valid_id(dev) or (kind in ('join','action') and not valid_id(e.get('seat'))):raise ValueError('invalid device or seat at event '+str(i))
+        remember('device',dev)
+        if kind in ('join','action'):remember('seat',e['seat'])
         if kind=='join':
             if dev in seats or e['seat'] in seats.values():issues.append([i,'duplicate binding'])
             else:seats[dev]=e['seat']
@@ -161,15 +211,22 @@ def extra(n,d):
     if n=='network':
         sent=d['sent']; recv=d['received']
         if not sent or not isinstance(sent,dict) or not isinstance(recv,list):raise ValueError('need nonempty send log')
+        def timestamp(value):
+            if type(value) not in (int,float) or not math.isfinite(value) or value<0:
+                raise ValueError('expected finite nonnegative milliseconds')
+            return value
+        for packet,value in sent.items():
+            if not isinstance(packet,str) or not packet.strip():raise ValueError('invalid packet ID')
+            timestamp(value)
         samples=[];seen=set();dups=0
         for e in recv:
             key=e['id']
             if key not in sent:raise ValueError('unknown packet')
-            delta=e['ack_ms']-sent[key]
+            delta=timestamp(e['ack_ms'])-sent[key]
             if not math.isfinite(delta) or delta<0:raise ValueError('invalid monotonic timestamp')
             if key in seen:dups+=1;continue
             seen.add(key);samples.append(delta)
-        return dict(unacknowledged_fraction=1-len(seen)/len(sent),duplicate_acks=dups,median_rtt_ms=statistics.median(samples) if samples else None)
+        return dict(unacknowledged_fraction=(len(sent)-len(seen))/len(sent),duplicate_acks=dups,median_rtt_ms=statistics.median(samples) if samples else None)
     if n=='budget':
         weights=0; observed=0; points=0; blockers=[];names=set()
         if not d['criteria']:raise ValueError('no criteria')
