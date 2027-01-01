@@ -8,7 +8,7 @@ def check(lines):
         try:
             e = json.loads(line)
             t = e["tick"]
-            if type(t) is not int or t < last:
+            if type(t) is not int or t < 0 or t < last:
                 raise ValueError("invalid or decreasing tick")
             last = t
             kind = e["event"]

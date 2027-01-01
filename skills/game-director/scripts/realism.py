@@ -54,6 +54,10 @@ def plan(profile='realistic',caps=(),enable=()):
     return dict(schema='realism-12',profile=profile,capabilities=sorted(set(caps)),settings=out)
 def review(p,index):
     # File presence and attribution only. Never infer visual quality from a filename.
+    # A previous review may itself be passed as the plan. Rebuild derived fields.
+    fresh=[{k:v for k,v in row.items() if k not in ('evidence','sha256','reason')} for row in p['settings']]
+    for row in fresh:row['state']='unverified'
+    p=dict(p,settings=fresh)
     data=json.loads(index.read_text(encoding='utf-8'))
     if data['profile']!=p['profile'] or not isinstance(data['settings'],dict):raise ValueError('wrong evidence')
     root=index.resolve().parent
@@ -87,6 +91,6 @@ if __name__=='__main__':
     a.add_argument('--enable',nargs='*',default=[])
     a.add_argument('--review',type=Path)
     opt=a.parse_args();p=plan(opt.profile,opt.caps,opt.enable)
-    if opt.review:review(p,opt.review)
+    if opt.review:p=review(p,opt.review)
     print(json.dumps(p,indent=2))
     if p.get('missing'):raise SystemExit(2)

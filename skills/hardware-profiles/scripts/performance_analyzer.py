@@ -40,7 +40,7 @@ def analyze(d):
             ep["duration_ms"]+=x
             ep["excess_ms"]+=x-budget
         elapsed+=x
-    return dict(episodes=episodes,episode_count=len(episodes),excess_ms=sum(e['excess_ms'] for e in episodes),p999_ms=v[math.ceil(.999*n)-1],count=n,mean_fps=1000*n/sum(v),p95_ms=v[math.ceil(.95*n)-1],p99_ms=v[math.ceil(.99*n)-1],over_budget=sum(x>1000/fps for x in v),worst_ms=v[-1])
+    return dict(episodes=episodes,episode_count=len(episodes),excess_ms=sum(e['excess_ms'] for e in episodes),p999_ms=v[math.ceil(.999*n)-1],count=n,mean_fps=1000*n/math.fsum(v),p95_ms=v[math.ceil(.95*n)-1],p99_ms=v[math.ceil(.99*n)-1],over_budget=sum(x>1000/fps for x in v),worst_ms=v[-1])
 
 if __name__ == '__main__':
     if len(sys.argv)!=2:

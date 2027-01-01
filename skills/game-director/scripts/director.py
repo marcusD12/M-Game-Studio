@@ -340,7 +340,14 @@ def summarize(name,d,path):
     elif name=='asset':v=inspect_asset(path(d['file']))
     elif name=='graph':v=graph(d)
     elif name=='seeds':
-        if not d['maps']:raise ValueError('missing seeds')
+        if not isinstance(d['maps'],list) or not d['maps']:raise ValueError('missing seeds')
+        seen=set()
+        for g in d['maps']:
+            seed=g['seed']
+            if type(seed) not in (str,int) or not str(seed).strip():raise ValueError('invalid seed')
+            key=str(seed).strip()
+            if key in seen:raise ValueError('duplicate seed')
+            seen.add(key)
         tests=[dict(seed=g['seed'],**graph(g)) for g in d['maps']]
         v=dict(ok=all(g['ok'] for g in tests),results=tests)
     elif name=='controllers':v=controllers(d)
@@ -395,7 +402,9 @@ def suite(file):
                     if not numeric(v[k]) or any(not numeric(m[k]) for m in (low,high) if k in m):raise ValueError('finite numeric bounds and result required')
                     if name=='quality' and k in low and not 0<=low[k]<=(1 if k=='coverage' else 100):raise ValueError('quality threshold out of range')
                     if k in low and k in high and low[k]>high[k]:raise ValueError('reversed bounds')
-                    if (k in low and v[k]<low[k]) or (k in high and v[k]>high[k]):status='fail'
+                    # Only absorb floating point roundoff in the derived rate.
+                    eps=2*math.ulp(v[k]) if name=='performance_analyzer' and k=='mean_fps' else 0
+                    if (k in low and low[k]-v[k]>eps) or (k in high and v[k]-high[k]>eps):status='fail'
                 if status=='measured' and not (name in ('scene3d','walk_mechanics','character_skin') and v.get('art_review')):status='pass'
         except (ImportError,OSError) as exc:status,v='blocked',str(exc)
         except Exception as exc:status,v='incomplete',str(exc)

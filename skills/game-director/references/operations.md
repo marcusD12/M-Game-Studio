@@ -97,7 +97,12 @@ Read ../../scene-realism/references/character-replacement.md for the two Blender
 
 Review the ground file separately. The browser_pacing validator recognizes the 10.6 creek-ranger route with 80 poses and requires coverage of at least 75 distinct poses in addition to the general timing checks. The original 10.5 route keeps its 240 poses and previous thresholds. Do not reuse the original walk_mechanics thresholds for a partial shot. Run scripts/skin_test.py and scripts/field_test.py for regression controls.
 
-## 12.0.4 production checks
+## 12.0.5 production checks
+
+- Reject negative ticks, repeated map seed identifiers and unknown multiplayer options. Use peers, ticks and optional integer_fields at the top level. Put run metadata outside the payload. Keep identifiers consistent across runs.
+- For browser_pacing, retain callback, CPU and GPU samples in submission order. Record zero-based submission IDs when available. Legacy samples must match distinct visits in order. CPU work before the final callback must fit the measured interval span with 2 ms for timer rounding. Treat the last submission as a boundary sample. Capture stalls separately. A plausible trace still needs device provenance.
+- Use the returned value of review(plan, index) for the current graphics evidence. Each review is independent, including when a prior result is supplied as the plan.
+- Rebuild the Crossing benchmark from its three signed geometry inputs as in river12.md. Enter the cab, release the throttle, lose focus, resume and start without driving. Expect finite speed, idle RPM, a single ignition cue and a usable throttle. Recheck with brake alone and touch input. After reset compare event counts and exported windows. Run node scripts/crossing_test.js for sparse controls, rolling history and the two-contact garment probe. Run scripts/check.html in a Web Audio browser for offline stress and reset checks.
 
 Run from game-director. Use the project's own hardware budgets and show unrun columns. Never extrapolate smoke results into a playable game or visual quality claim.
 

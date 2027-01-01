@@ -38,3 +38,18 @@ for k,v in dict(route='other',pose_count=240,version='10.7',raw=raw).items():
     invalid(browser,dict(ranger,**{k:v}))
 assert browser(dict(ranger,version='10.5'))[0]=='incomplete'
 print('8 Ranger routing checks passed')
+
+# Distinct submission indices in new traces, ordered visit matching in old captures.
+def observations(samples):
+    return dict(gpu,raw=dict(raw,gpu=samples),gpu=dict(count=len(samples),p95_ms=4))
+one=dict(frame=1,ms=4)
+indexed=[dict(one,submission=i) for i in [0,240,480]]
+for samples in ([one]*3,indexed,indexed[1:]):
+    assert browser(observations(samples))[0]=='measured'
+for samples in ([one]*4,indexed*2,[indexed[0],one],[dict(one,submission=1)],
+                [dict(one,submission=True)],indexed[::-1],[dict(one,submission=720)]):
+    invalid(browser,observations(samples))
+invalid(browser,dict(bench,raw=dict(raw,submit_ms=[1000]*720)))
+invalid(browser,dict(bench,submit=dict(count=720,median_ms=2,p95_ms=1,p99_ms=1)))
+assert browser(dict(bench,raw=dict(raw,submit_ms=[33]*719+[100.] )))[0]=='measured'
+print('Browser timing integrity and boundary submissions passed')

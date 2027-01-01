@@ -41,14 +41,35 @@ def browser(d):
     require(len(ms)>0 and len(cpu)==len(rendered)==len(ms)+1,'inconsistent trace lengths')
     require(all(number(t) and t>0 for t in ms) and all(number(t) and t>=0 for t in cpu),'invalid time')
     require(all(type(f)==int and 1<=f<=total for f in rendered) and len(set(rendered))==d['frames_visited'],'bad sample labels')
-    require(sum(ms)<=24000.01,'impossible duration')
+    span=math.fsum(ms)
+    require(span<=24000.01,'impossible duration')
+    # Serial CPU time within the callback window. The final submission can
+    # finish after the last callback. Allow a small timestamp quantization margin.
+    require(math.fsum(cpu[:-1])<=span+2 and cpu[-1]<=24000,'impossible CPU submission time')
+    if 'submit' in d:
+        summary=d['submit']
+        require(summary['count']==len(cpu) and all(abs(summary[key]-sorted(cpu)[math.ceil(p*len(cpu))-1])<.0001 for key,p in [('median_ms',.5),('p95_ms',.95),('p99_ms',.99)]),'bad CPU summary')
     def at(a,p):return sorted(a)[math.ceil(p*len(a))-1]
     require(d['callback']['count']==len(ms) and all(abs(d['callback'][name]-at(ms,p))<.0001 for name,p in [('median_ms',.50),('p95_ms',.95),('p99_ms',.99)]),'summary disagrees with raw intervals')
     result=dict(width=d['width'],height=d['height'],mode=d['mode'],renderer=d['renderer'],callback_samples=len(ms),source_coverage=len(set(rendered))/total,interval_p95_ms=at(ms,.95),interval_p99_ms=at(ms,.99),submit_p95_ms=at(cpu,.95),gpu_status=d['gpu_status'],scope='Browser callback cadence and CPU submission. GPU query time excludes presentation. Verify device identity and display separately.')
     gpu=r['gpu']
     if gpu:
         require(d['gpu_status'] in ('sampled','partial, pending queries excluded') and len(gpu)<=len(rendered),'invalid or disjoint GPU trace')
-        require(all(type(x['frame'])==int and x['frame'] in rendered and number(x['ms']) and x['ms']>0 for x in gpu),'bad GPU sample')
+        # Both routes drain queries FIFO. Old captures have no submission IDs.
+        # Match those samples to distinct ordered visits in one linear scan.
+        cursor=0
+        indexed='submission' in gpu[0]
+        for x in gpu:
+            require(type(x['frame'])==int and number(x['ms']) and x['ms']>0,'bad GPU sample')
+            require(('submission' in x)==indexed,'mixed GPU trace formats')
+            if indexed:
+                pos=x['submission']
+                require(type(pos)==int and cursor<=pos<len(rendered),'invalid or reused submission')
+                cursor=pos
+            else:
+                while cursor<len(rendered) and rendered[cursor]!=x['frame']:cursor+=1
+            require(cursor<len(rendered) and rendered[cursor]==x['frame'],'unmatched GPU observation')
+            cursor+=1
         result['gpu_p95_ms']=at([x['ms'] for x in gpu],.95)
         require(d['gpu']['count']==len(gpu) and abs(d['gpu']['p95_ms']-result['gpu_p95_ms'])<.0001,'bad GPU summary')
     else:require(d.get('gpu') is None and d['gpu_status'] in ('no valid samples','extension unavailable','disjoint, measurements discarded'),'GPU evidence missing')

@@ -1,10 +1,18 @@
 <!doctype html><meta charset="utf-8"><title>Crossing · Offline mix check</title>
 <script src="creek.js"></script><script src="foley0.js"></script><script src="foley1.js"></script><script src="spatial12.js"></script>
+<script src="foley2.js"></script><script src="actor12.js"></script>
 <button onclick="test().then(x=>document.querySelector('pre').textContent=JSON.stringify(x.counts))">Check mix</button><pre></pre>
 <script>
 async function test(){
  const probe=new OfflineAudioContext(2,24000,48000),kit=await creekSound(probe),initial=Creek.fresh();
  initial.inside=true;kit.tick(initial,.1);kit.reset();await probe.startRendering();
+ if(Object.keys(kit.counts).length)throw Error('Stale counters');
+ const stress=new OfflineAudioContext(2,48000,48000),voices=await fieldVoices(stress);
+ for(let i=0;i<40;i++)voices.emitter()('impact',i,[0,0,-1]);
+ const burst=await stress.startRendering();
+ let peak=0;
+ for(let ch=0;ch<2;ch++)for(const x of burst.getChannelData(ch))peak=Math.max(peak,Math.abs(x));
+ if(!(peak>.01&&peak<.93))throw Error('Impact protection failed');
  if(Math.abs(kit.weather.gain.value-1)>.001)throw Error('Stale cabin automation');
  const c=new OfflineAudioContext(2,720000,48000),a=await creekSound(c),s=Creek.fresh();
  for(let i=0;i<1800;i++){Creek.step(s,Creek.demo(i));a.tick(s,i/120)}

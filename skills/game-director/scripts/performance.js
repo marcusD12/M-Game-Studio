@@ -57,9 +57,18 @@ const PerformanceRig=(()=>{
      if(i>1)a[k]+=.5*d[k]*factor;
      b[k]-=(i>1?.5:1)*d[k]*factor;
     }
+    project(b);
+   }
+   // The next link can move a previously corrected bead back into a collider.
+   // Finish on contacts, leaving the authored anchor fixed.
+   if(body.length)for(let i=1;i<count;i++)project(p[i]);
+   function project(b){
     for(const [x,y,z,r] of body){
-     const center=[x,y,z],delta=b.map((u,k)=>u-center[k]),dist=Math.hypot(...delta);
-     if(dist<r)for(let k=0;k<3;k++)b[k]=center[k]+r*(dist?delta[k]/dist:+(k===0));
+     const dx=b[0]-x,dy=b[1]-y,dz=b[2]-z,d2=dx*dx+dy*dy+dz*dz;
+     if(r<=0||d2>=r*r)continue;
+     if(!d2){b[0]=x+r;continue}
+     const k=r/Math.sqrt(d2);
+     b[0]=x+k*dx;b[1]=y+k*dy;b[2]=z+k*dz;
     }
    }
    return p.map(x=>x.slice());

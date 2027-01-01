@@ -24,7 +24,7 @@ The command installs the skill folders under `.agents/skills/` in your project. 
 
 ## Manual installation and removal
 
-Extract the [plugin ZIP](../versions/12.0.4.zip). Copy complete folders from `skills/` into the project's `.agents/skills/`. Keep scripts and references beside each SKILL.md. Some skills refer to siblings, so install the full set when possible.
+Extract the [plugin ZIP](../versions/12.0.5.zip). Copy complete folders from `skills/` into the project's `.agents/skills/`. Keep scripts and references beside each SKILL.md. Some skills refer to siblings, so install the full set when possible.
 
 To upgrade, back up your project first. Compare installed folders with the [catalog](catalog.md), move the previous Studio folders outside the project and run the installer again. Merge any local changes from your backup. To uninstall, move only the folders you installed out of the skills directory and reopen Codex.
 

@@ -342,8 +342,8 @@ async function run(){
    job.invalid=true;resetQueries();return;
   }
   while(queue.length&&g.getQueryParameter(queue[0].q,g.QUERY_RESULT_AVAILABLE)){
-   const {q,frame}=queue.shift(),value=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;
-   if(Number.isFinite(value)&&value>0)job.gpu.push({frame,ms:value});
+   const {q,frame,submission}=queue.shift(),value=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;
+   if(Number.isFinite(value)&&value>0)job.gpu.push({frame,submission,ms:value});
    g.deleteQuery(q);
   }
  }
@@ -418,7 +418,7 @@ async function run(){
    const t=performance.now();render(f);
    if(active){
     job.submit.push(performance.now()-t);job.source.push(f+1);job.visited.add(f+1);
-    if(q){g.endQuery(timer.TIME_ELAPSED_EXT);queue.push({q,frame:f+1});}
+    if(q){g.endQuery(timer.TIME_ELAPSED_EXT);queue.push({q,frame:f+1,submission:job.source.length-1});}
    }
    if(ts-stamp>225||!playing||!stamp){
     stamp=ts;

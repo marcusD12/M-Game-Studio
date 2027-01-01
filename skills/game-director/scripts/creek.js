@@ -36,7 +36,7 @@ function step(s,k={}){
  const look=clamp(1-Math.abs(t%4.8-2.8)*1.5);
  s.face={blink:clamp(1-Math.abs(t%3.73-2.2)*12),eyes:look*.24,head:clamp(1-Math.abs((t-.12)%4.8-2.8)*1.5)*.13,brow:clamp(.15*s.v),jaw:.03+.02*Math.sin(t*2.7)};
  s.brake=s.inside&&(!!k.brake||s.y>22);
- s.load=+(s.inside&&s.on&&k.go&&!s.brake);
+ s.load=s.inside&&s.on&&k.go&&!s.brake ? 1 : 0;
  const pool=s.wet>.2&&((s.y>10&&s.y<12)||(s.y>16&&s.y<17));
  if(pool&&!s.pool&&s.v>.8)cue(s,'splash',.18);
  s.pool=pool;
@@ -62,6 +62,19 @@ function step(s,k={}){
  if(s.prevSeat!==s.inside)s.follow=target;
  s.prevSeat=s.inside;s.follow+=(target-s.follow)*(1-Math.exp(-dt*10));s.previous={...k};s.n++;return s;
 }
-return {step,fresh,dt,demo,cue,trail,bank};
+// Retain the newest data, plus full-run counts. O(1) updates, ordered snapshots.
+function recent(limit){
+ if(!Number.isSafeInteger(limit)||limit<1)throw RangeError('window size');
+ let total=0;
+ const data=[];
+ return {
+  push(value){data[total++%limit]=value},
+  snapshot(){
+   const dropped=Math.max(0,total-limit),start=dropped%limit;
+   return {total,dropped,values:data.slice(start).concat(data.slice(0,start))};
+  }
+ };
+}
+return {step,fresh,dt,demo,cue,trail,bank,recent};
 })();
 if(typeof module!=='undefined')module.exports=Creek;

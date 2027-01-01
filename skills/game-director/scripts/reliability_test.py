@@ -65,4 +65,25 @@ class Reliability(unittest.TestCase):
         d['goals']=['unreachable']
         with self.assertRaisesRegex(ValueError,'state budget'):graph(d)
 
+    def test_exact_fps(self):
+        for fps in (24,30,60,90,120,144,240):
+            for count in (60,120,240,600,900,1440,3600,7200,36000):
+                data=dict(target_fps=fps,frame_ms=[1000/fps]*count)
+                self.assertEqual(check('performance_analyzer',data,minimums=dict(mean_fps=fps),maximums=dict(mean_fps=fps)),'pass')
+            for delta,side in [(-.000001,'minimums'),(.000001,'maximums')]:
+                data=dict(target_fps=fps,frame_ms=[1000/(fps+delta)]*120)
+                self.assertEqual(check('performance_analyzer',data,**{side:dict(mean_fps=fps)}),'fail')
+
+    def test_contract(self):
+        row=dict(tick=0,states=dict(a={'x':1},b={'x':1}))
+        mp=dict(peers=['a','b'],ticks=[row])
+        self.assertEqual(check('multiplayer_validator',dict(mp,integer_fields=['x'])),'pass')
+        self.assertEqual(check('multiplayer_validator',dict(mp,integer_field=['score'])),'incomplete')
+        self.assertEqual(check('multiplayer_validator',dict(mp,integer_fields=['score'])),'incomplete')
+        a=dict(tick=-1,event='score',round='a',award='x')
+        self.assertEqual(check('trace',dict(events=[a,dict(a,tick=0,award='y')])),'fail')
+        g=dict(seed=5,spawns=['a'],goals=['a'],edges={})
+        for seed,status in [(5,'incomplete'),('5','incomplete'),(True,'incomplete'),(6,'pass')]:
+            self.assertEqual(check('seeds',dict(maps=[g,dict(g,seed=seed)])),status)
+
 if __name__=='__main__':unittest.main()

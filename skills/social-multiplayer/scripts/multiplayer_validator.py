@@ -37,6 +37,9 @@ def canonical(v,required):
     return json.dumps(v,sort_keys=True,allow_nan=False)
 
 def analyze(d):
+    if set(d)-{'peers','ticks','integer_fields'}:raise ValueError('unknown multiplayer option')
+    keys=[label(k) for k in rows(d.get('integer_fields',[]),True)]
+    if len(set(keys))!=len(keys):raise ValueError('duplicate integral field')
     peers=[label(x) for x in rows(d['peers'])]
     if len(set(peers))!=len(peers) or len(peers)<2: raise ValueError('bad roster')
     issues=[]; last=-1
@@ -47,7 +50,6 @@ def analyze(d):
         if set(state)!=set(peers): issues.append([t,'roster mismatch'])
         else:
             try:
-                keys=[label(k) for k in rows(d.get('integer_fields',[]),True)]
                 if len({canonical(x,keys) for x in state.values()})!=1: issues.append([t,'divergence'])
             except ValueError as exc:
                 issues.append([t,'incomplete',str(exc)])

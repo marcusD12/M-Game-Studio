@@ -502,24 +502,31 @@ async function run(){
   g.uniform1i(u.wet,wet);
   draw(frame,2);if(wet)draw(frame,1);draw(frame,0);dirty=false;
  }
- let ac,mix,loading,keys={},tapped={},auto=false,paused=false,muted=false,lag=0,last=0,intervals=[],history=[];
+ let pendingStart=null;
+ let ac,mix,loading,keys={},tapped={},auto=false,paused=false,muted=false,lag=0,last=0,intervals=Creek.recent(15000),history=Creek.recent(512),activeMs=0;
  function sound(){
-  if(!ac){ac=new AudioContext();loading=creekSound(ac).then(m=>{mix=m;mix.mute(muted)}).catch(e=>{id("mute").textContent="Audio unavailable";console.error(e)})}
+  if(!ac){ac=new AudioContext();loading=creekSound(ac).then(m=>{mix=m;mix.mute(muted);
+   // A first ignition can precede decoding. Only replay it for the same running engine.
+   if(pendingStart&&s.on)mix.tick({...s,events:[pendingStart]});
+   pendingStart=null;}).catch(e=>{id("mute").textContent="Audio unavailable";console.error(e)})}
   if(!paused&&ac.state==='suspended')ac.resume();
   return loading;
  }
  function tick(k){
   Creek.step(s,k);
   if(mix&&!paused)mix.tick(s);
+  else if(ac&&!paused){
+   if(!s.on)pendingStart=null;
+   else if(!pendingStart)pendingStart=s.events.find(e=>e.type==='start')||null;
+  }
   for(const event of s.events)history.push(event);
-  if(history.length>512)history.splice(0,history.length-512);
  }
  function show(){
   statusNode.textContent=(paused?'Paused · ':'')+(s.inside?Math.round(s.v*3.6)+' km/h  ·  '+(s.on?'D'+s.gear+'  ·  '+Math.round(s.rpm)+' rpm':'Parked'):'On foot  ·  '+Math.max(0,s.y-s.py).toFixed(1)+' m to cab');
   log.textContent=(auto?'Guided replay  ·  ':s.inside?(s.on?'W to drive, S to stop, E to exit  ·  ':'Press I to start  ·  '):s.y-s.py<.96?'Press E to board  ·  ':'Hold W to approach or choose Play route  ·  ')+(lite?'Software preview':'WebGL 2')+'  ·  '+(s.n/120).toFixed(1)+' s  ·  '+(s.pool?'Standing water':'Wet trail');
  }
  function halt(value){paused=value;if(ac){if(value)ac.suspend();else ac.resume()}last=0;id('pause').textContent=value?'Resume':'Pause';show()}
- function reset(play=false){s=Creek.fresh();mix?.reset();auto=play;keys={};tapped={};lag=0;history=[];intervals=[];halt(false)}
+ function reset(play=false){s=Creek.fresh();pendingStart=null;mix?.reset();auto=play;keys={};tapped={};lag=0;history=Creek.recent(512);intervals=Creek.recent(15000);activeMs=0;halt(false)}
  function down(k){if(!'wasdei'.includes(k))return;sound();if(!keys[k])tapped[k]=true;keys[k]=true;auto=false;if(paused)halt(false)}
  document.onkeydown=e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey)down(e.key.toLowerCase())};
  document.onkeyup=e=>keys[e.key.toLowerCase()]=false;
@@ -562,16 +569,21 @@ async function run(){
  function size(){canvas.width=+id('size').value;canvas.height=canvas.width*.625;render()}
  id('size').onchange=size;id('quality').onchange=render;
  id('save').onclick=()=>{
-  const data={version:'12.0',audioEvents:mix?.counts,enhanced,look:readLook(),route:'crossing',software,hardware,dimensions:[canvas.width,canvas.height],reflections:id('quality').value,events:history,seconds:s.n/120,frameIntervalsMs:intervals};
+  const f=intervals.snapshot(),e=history.snapshot();
+  const windows={
+   intervals:{total:f.total,dropped:f.dropped,startActiveMs:Math.max(0,activeMs-f.values.reduce((a,b)=>a+b,0)),endActiveMs:activeMs},
+   events:{total:e.total,dropped:e.dropped,firstTick:e.values[0]?.at??null,lastTick:e.values.at(-1)?.at??null}
+  };
+  const data={version:'12.0',toolkit:'12.0.5',windows,audioEvents:mix?.counts,enhanced,look:readLook(),route:'crossing',software,hardware,dimensions:[canvas.width,canvas.height],reflections:id('quality').value,events:e.values,seconds:s.n/120,frameIntervalsMs:f.values};
   const link=document.createElement('a');link.download='Crossing-run.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(data)]));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
  };
  function frame(now){
   if(!paused){
    let elapsed=last?now-last:0;last=now;
-   if(elapsed>0&&intervals.length<15000)intervals.push(elapsed);
+   if(elapsed>0){intervals.push(elapsed);activeMs+=elapsed}
    lag+=Math.min(.2,elapsed/1000);
    while(lag>=Creek.dt){
-    tick(auto?Creek.demo(s.n):{go:keys.w,brake:keys.s,steer:(+!!keys.d)-(+!!keys.a),start:!!(keys.i||tapped.i),enter:!!(keys.e||tapped.e)});
+    tick(auto?Creek.demo(s.n):{go:!!keys.w,brake:!!keys.s,steer:(+!!keys.d)-(+!!keys.a),start:!!(keys.i||tapped.i),enter:!!(keys.e||tapped.e)});
     tapped={};lag-=Creek.dt;if(auto&&s.n>=1800){auto=false;halt(true);break}
    }
    render();show();

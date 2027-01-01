@@ -62,6 +62,7 @@ async function creekSound(ctx,takes=globalThis.CreekTakes){
   const now=ctx.currentTime;
   for(const a of live)a.stop(now);
   live.clear();
+  for(const name of Object.keys(counts))delete counts[name];
   // Clear automation left by a prior cabin, even when scheduled in advance.
   for(const [param,value] of [[weather.gain,1],[cabin.frequency,18500]]){
    param.cancelScheduledValues(now);

@@ -28,3 +28,18 @@ with tempfile.TemporaryDirectory() as d:
         except ValueError:pass
         else:raise AssertionError(changes)
 print('15 profile matrices, 7 capability controls, partial review and 7 invalid records passed')
+
+with tempfile.TemporaryDirectory() as d:
+    p=Path(d)/'index.json'
+    source=plan('aaa')
+    records={r['id']:dict(requested=r['requested'],state='na',reason='probe') for r in source['settings']}
+    p.write_text(json.dumps(dict(profile='aaa',settings=records)))
+    previous=review(source,p)
+    assert not previous['missing']
+    p.write_text(json.dumps(dict(profile='aaa',settings={})))
+    for candidate in (source,previous):
+        result=review(candidate,p)
+        assert len(result['missing'])==33
+        assert all(r['state']=='unverified' and not {'reason','sha256','evidence'}&r.keys() for r in result['settings'])
+    assert not previous['missing']
+print('Plan reuse and result isolation passed')

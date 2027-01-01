@@ -35,3 +35,42 @@ assert.equal(P.face(mesh,{blink:1,jaw:.1,brow:.3,eyes:0}).length,6);
 assert.deepEqual(mesh.morphTargetInfluences,[1,.1]);
 assert.equal(C.mixer,undefined);
 console.log(JSON.stringify({wetBrakingTrailMetres:wet.braking,dryBrakingTrailMetres:dry.braking,events:wet.events},null,2));
+
+// Keyboard focus loss, touch release, brake without throttle, and normal inputs.
+for(const input of [{},{brake:true},{go:false},{go:true}]){
+ const car=C.fresh();car.inside=true;
+ C.step(car,{start:true,...input});
+ assert.equal(car.load,input.go?1:0);
+ for(let i=0;i<120;i++)C.step(car,{go:true});
+ assert(car.v>0&&[car.v,car.rpm,car.load,car.pitch,car.y,car.follow].every(Number.isFinite));
+}
+for(const size of [512,15000]){
+ const ring=C.recent(size);
+ assert.deepEqual(ring.snapshot(),{values:[],total:0,dropped:0});
+ for(let i=0;i<3*size+19;i++)ring.push(i);
+ const w=ring.snapshot();
+ assert.equal(w.total,3*size+19);assert.equal(w.dropped,2*size+19);
+ assert.equal(w.values.length,size);assert(w.values.every((v,i)=>v===i+w.dropped));
+}
+// A moving pin and two rounded contact proxies. A seam cannot test full-surface folds.
+function drape(wet){
+ const chain=P.strip([0,0,1],.5,19),hits=[0,0];
+ let peak=0,end;
+ for(let i=0;i<720;i++){
+  const t=i/120,pin=[.035*Math.sin(t*5),0,1];
+  const shapes=[[.105,.015,.78,.062],[.2+.02*Math.sin(t*3),-.01,.65,.053]];
+  const points=chain(pin,[i<330?8:0,0,0],wet,shapes);
+  assert.deepEqual(points[0],pin);
+  for(const [x,y,z] of points.slice(1))shapes.forEach(([a,b,c,r],n)=>{
+   const distance=Math.hypot(x-a,y-b,z-c);
+   assert(distance>=r-1e-8);
+   if(distance<=r+1e-6)hits[n]++;
+  });
+  end=points.at(-1)[0];if(i<330)peak=Math.max(peak,end);
+ }
+ assert(hits[0]>0&&Math.abs(end)<.04);
+ if(!wet)assert(hits[1]>0);
+ return peak;
+}
+assert(drape(0)>drape(1));
+console.log('Sparse ignition, rolling capture windows and moving cloth contacts passed');

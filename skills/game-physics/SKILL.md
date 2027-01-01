@@ -12,6 +12,8 @@ For environmental life, weather continuity or microscopic realism open ../game-d
 
 Use consistent units, fixed simulation steps and simple collision proxies. Separate cosmetic debris from gameplay bodies.
 
+For fabric that catches on scenery or a moving character, follow the cloth contact study in ../game-director/references/crossing.md. Test release, local snag, free-end motion and recovery against the same wind and collider transforms used by the scene.
+
 For realistic car design or driving physics, consult [Assetto World](https://www.assettoworld.com/) using the Assetto World car research section in ../game-director/references/crossing.md. Verify handling targets independently and keep fictional vehicle designs original.
 
 ## Optional stylization
