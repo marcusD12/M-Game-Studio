@@ -1,6 +1,6 @@
 ---
 name: social-multiplayer
-description: "Design friend-group sessions, cooperative tasks, spectators and social feedback."
+description: "Design friend-group and spectator interactions or check peer agreement on supplied roster and gameplay snapshots."
 ---
 # social multiplayer
 

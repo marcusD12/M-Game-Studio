@@ -1,6 +1,6 @@
 ---
 name: asset-check
-description: "Validate game assets, UVs, topology, imports and usage rights."
+description: "Inspect a supplied game mesh for scale, UVs, topology, pivots, deformation and rights documentation before import."
 ---
 # asset check
 

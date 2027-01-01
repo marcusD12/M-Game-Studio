@@ -1,6 +1,6 @@
 ---
 name: game-direction
-description: "Design and implement the core playable loop, rules and win conditions for an original indie, party or realistic game."
+description: "Design or implement the core playable interaction, rules and win condition for an original 3D game of any style."
 ---
 # game direction
 

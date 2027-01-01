@@ -23,6 +23,8 @@ def rows(x, empty=False):
     return x
 
 def analyze(d):
+    if set(d)-{'grid','require_all_cells','metadata'}:raise ValueError('unknown analyzer option')
+    if type(d.get('require_all_cells',False))!=bool:raise ValueError('require_all_cells must be boolean')
     grid=rows(d['grid'])
     if any(not isinstance(line,str) or not line or len(line)!=len(grid[0]) or set(line)-set('#.SE') for line in grid): raise ValueError('bad grid')
     cells={(x,y):c for y,row in enumerate(grid) for x,c in enumerate(row) if c!='#'}

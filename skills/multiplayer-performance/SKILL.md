@@ -1,6 +1,6 @@
 ---
 name: multiplayer-performance
-description: "Build local and networked game rounds and optimize multiplayer synchronization."
+description: "Profile multiplayer tick cost, replication load, bandwidth and scaling while preserving session and round rules."
 ---
 # multiplayer performance
 
@@ -9,10 +9,10 @@ Preserve approved behavior and art direction. Use real 3D for scenes. Verify cha
 Distinguish couch from online play. Keep player identities and round state stable.
 
 ## Local play
-For local play pair devices independently, handle reconnects, simultaneous wins and reset all timers. Avoid adding networking to local games.
+Measure cost per additional seat and verify the input roster survives reconnect. Keep pairing under local-input and tie resolution under round-flow. Avoid adding networking to local games.
 
 ## Online play
-For online play validate authoritative scores, separate reliable round events from interpolated snapshots, and limit replication by relevance. Predict only where corrections can be reconciled.
+Measure bytes and tick cost separately for reliable events and interpolated snapshots. Reduce replication by relevance. Retest score agreement under delay. Leave prediction and correction to network-simulation.
 
 ## Verify
 Replay with latency, jitter, loss and disconnects. Compare scores after rematch, bytes per player and frame cost. When implementation is requested, work in the actual project if available. Report changes, evidence and any tests that could not run.

@@ -10,7 +10,7 @@ def sequence(d,path):
             if previous is None:
                 size=src.size
                 x,y,X,Y=d.get('region',[0,0,*size])
-                if not 0<=x<X<=size[0] or not 0<=y<Y<=size[1]:raise ValueError('invalid crop')
+                if any(type(v)!=int for v in (x,y,X,Y)) or not 0<=x<X<=size[0] or not 0<=y<Y<=size[1]:raise ValueError('invalid crop')
             if src.size!=size:raise ValueError('resolution changed')
             if src.mode not in ['RGB','RGBA','L']:raise ValueError('8-bit SDR inputs only')
             im=src.crop((x,y,X,Y)).convert('L')

@@ -1,6 +1,6 @@
 ---
 name: game-director
-description: "Integrate multiple game systems, coordinate shared 3D production, run the local test lab and evaluate project evidence."
+description: "Integrate multiple existing game systems against one build or evaluate recorded evidence in the local test lab."
 ---
 # game director
 

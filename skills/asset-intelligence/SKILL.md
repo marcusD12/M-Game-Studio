@@ -1,6 +1,6 @@
 ---
 name: asset-intelligence
-description: "Source, inspect and unify licensed assets within the project budget."
+description: "Select and budget licensed asset sources, reconcile style and audit the complete inventory."
 ---
 # asset intelligence
 

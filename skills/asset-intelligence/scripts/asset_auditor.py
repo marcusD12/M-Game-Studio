@@ -23,6 +23,7 @@ def rows(x, empty=False):
     return x
 
 def analyze(d):
+    if set(d)-{'assets','available','max_bytes','total_budget_bytes','metadata'}:raise ValueError('unknown analyzer option')
     inv=set(label(x) for x in rows(d['available'],True)); limit=integer(d['max_bytes'],0); seen=set(); issues=[]
     total=0
     for a in rows(d['assets']):

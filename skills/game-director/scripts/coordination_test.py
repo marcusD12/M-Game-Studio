@@ -2,7 +2,7 @@
 import json,re,tempfile
 from pathlib import Path
 from director import ROOT,suite,save_report
-from routing import cases,score
+from routing import cases,score,handoffs,unique
 if not __debug__:raise RuntimeError('Assertions required')
 def check():
     skills={f.parent.name:f for f in ROOT.glob('*/SKILL.md')}
@@ -21,6 +21,19 @@ def check():
     assert len(records)==len(set(x['id'] for x in records))==len(skills)*8
     for row in records:
         assert set(row['expected'])<=skills.keys()
+    transfers=list(handoffs())
+    assert len({c['id'] for c in transfers})==len(skills)*2
+    assert len({c['prompt'] for c in transfers})==len(transfers)
+    known={case['id']:case['expected'] for case in transfers}
+    assert score(known,True)['exact']==len(known)
+    for transform in (lambda v:v[::-1],lambda v:v[:1],lambda v:v+v[:1]):
+        observed={k:transform(v) for k,v in known.items() if len(v)==2}
+        report=score(observed,True)
+        assert report['exact']==0 and report['observed']==len(skills)
+    try:json.loads('{"example":[],"example":[]}',object_pairs_hook=unique)
+    except ValueError:pass
+    else:raise AssertionError('duplicate choice silently accepted')
+    print(len(transfers),'handoff fixtures and',3*len(skills),'negative controls passed')
     key='game-physics/explicit'
     assert score({key:['game-physics','game-physics']})['exact']==0
     assert score({key:['game-physics']})['exact']==1

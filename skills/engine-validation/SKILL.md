@@ -1,6 +1,6 @@
 ---
 name: engine-validation
-description: "Verify engine connections, imported assets and gameplay log adapters."
+description: "Verify an actual engine connection, imported asset behavior, launch or capture adapter in the target project."
 ---
 # engine validation
 

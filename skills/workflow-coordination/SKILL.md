@@ -1,6 +1,6 @@
 ---
 name: workflow-coordination
-description: "Sequence dependent production tasks and assign file ownership when several systems share a project."
+description: "Order dependent jobs and resolve file ownership conflicts before several disciplines change the same project."
 ---
 # workflow coordination
 

@@ -4,13 +4,17 @@ import math
 def compare(d,path):
     pairs=d['pairs']
     if not isinstance(pairs,list) or not pairs:raise ValueError('missing pairs')
-    rows=[];ids=set();timed=[]
+    rows=[];ids=set();timed=[];used=set()
     for p in pairs:
         k=p['frame']
         if type(k)!=int or k in ids:raise ValueError('unique integer frame IDs required')
         ids.add(k)
-        if path(p['before'])==path(p['after']):raise ValueError('same file')
-        with Image.open(path(p['before'])) as a,Image.open(path(p['after'])) as b:
+        old_path,new_path=path(p['before']),path(p['after'])
+        if old_path==new_path:raise ValueError('same file')
+        if 'count' in d and (old_path in used or new_path in used):
+            raise ValueError('reused capture in declared frame range')
+        used.update((old_path,new_path))
+        with Image.open(old_path) as a,Image.open(new_path) as b:
             if a.size!=b.size or any(x.mode not in ['RGB','RGBA'] for x in (a,b)):raise ValueError('match SDR RGB output size')
             x,y,r,t=d.get('region',[0,0,*a.size])
             if not all(type(j)==int for j in (x,y,r,t)) or not 0<=x<r<=a.width or not 0<=y<t<=a.height:raise ValueError('bad region')

@@ -1,13 +1,13 @@
 ---
 name: hardware-profiles
-description: "Profile games across target hardware, presets, CPU, GPU and frame pacing."
+description: "Identify CPU, GPU, memory or loading bottlenecks from target-device captures and set hardware-specific budgets."
 ---
 # hardware profiles
 
 Preserve approved behavior and art direction. Use real 3D for scenes. Verify changes and recovery in the target project. Label untested claims. For shared work follow ../game-director/references/integration.md once. For visual production see ../scene-realism/references/visual-production.md.
 
 ## Apply
-Confirm actual hardware before claiming results. For Marcus use the reported i7-12700KF, RTX 4070 Super and 32 GB RAM as a provisional development profile only. Set target-device budgets and representative low, mid and high scenarios. Record build, drivers, resolution, upscaler, caps, CPU, GPU, VRAM and storage.
+Confirm actual hardware before claiming results. Use the current project’s reported hardware only as a provisional target until measured. Keep personal device details in the project notes. Set target-device budgets and representative low, mid and high scenarios. Record build, drivers, resolution, upscaler, caps, CPU, GPU, VRAM and storage.
 
 ## Verify
 Repeat identical gameplay routes warm and cold. Check shader compilation, streaming, memory peaks and load times. Profile the limiting subsystem before lowering quality. Simulated presets cannot certify untested GPUs.

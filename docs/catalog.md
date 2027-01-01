@@ -10,8 +10,8 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [adaptive-audio](../skills/adaptive-audio/SKILL.md) | Manage adaptive music, mix priorities, ducking and transitions between gameplay states. |
 | [advanced-motion](../skills/advanced-motion/SKILL.md) | Choose motion matching, retargeting, procedural climbing and synchronized character interactions. |
 | [anti-vibe-coding](../skills/anti-vibe-coding/SKILL.md) | Detect generic AI touches, shallow prototypes, misleading features and disconnected game systems. |
-| [asset-check](../skills/asset-check/SKILL.md) | Validate game assets, UVs, topology, imports and usage rights. |
-| [asset-intelligence](../skills/asset-intelligence/SKILL.md) | Source, inspect and unify licensed assets within the project budget. |
+| [asset-check](../skills/asset-check/SKILL.md) | Inspect a supplied game mesh for scale, UVs, topology, pivots, deformation and rights documentation before import. |
+| [asset-intelligence](../skills/asset-intelligence/SKILL.md) | Select and budget licensed asset sources, reconcile style and audit the complete inventory. |
 | [build-reproducibility](../skills/build-reproducibility/SKILL.md) | Make game builds repeatable and diagnose inconsistent packaging. |
 | [character-art](../skills/character-art/SKILL.md) | Design game characters, facial rigs, skin and expressions. |
 | [character-personality](../skills/character-personality/SKILL.md) | Build distinctive characters, voices, motives and bounded knowledge. |
@@ -25,18 +25,18 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [dynamic-dialogue](../skills/dynamic-dialogue/SKILL.md) | Implement reactive dialogue, conditions, interruptions and repetition limits. |
 | [emergent-gameplay](../skills/emergent-gameplay/SKILL.md) | Develop interactions between existing mechanics and test unexpected combinations. |
 | [encounter-director](../skills/encounter-director/SKILL.md) | Pace co-op encounters, controlled difficulty and recovery intervals using observable player pressure. |
-| [engine-validation](../skills/engine-validation/SKILL.md) | Verify engine connections, imported assets and gameplay log adapters. |
+| [engine-validation](../skills/engine-validation/SKILL.md) | Verify an actual engine connection, imported asset behavior, launch or capture adapter in the target project. |
 | [environment-art](../skills/environment-art/SKILL.md) | Build terrain, levels, forests and streamed game worlds. |
 | [environmental-storytelling](../skills/environmental-storytelling/SKILL.md) | Communicate story through places, objects and contextual reactions. |
 | [feature-preservation](../skills/feature-preservation/SKILL.md) | Protect previously approved behaviors during game changes. |
 | [game-animation](../skills/game-animation/SKILL.md) | Implement game locomotion, IK, secondary movement and responsive animation. |
 | [game-audio](../skills/game-audio/SKILL.md) | Implement gameplay sound effects, spatial emitters, occlusion and environmental acoustics. |
-| [game-benchmarks](../skills/game-benchmarks/SKILL.md) | Benchmark games and detect performance regressions across quality presets. |
+| [game-benchmarks](../skills/game-benchmarks/SKILL.md) | Design repeatable gameplay routes and compare matched performance captures across builds or presets. |
 | [game-bots](../skills/game-bots/SKILL.md) | Create fair replacement players and evaluate learned agents against scripted game bots. |
 | [game-camera](../skills/game-camera/SKILL.md) | Design gameplay cameras, shared party framing and cinematic shots. |
 | [game-critic](../skills/game-critic/SKILL.md) | Critique a playable game or footage without automatic praise or speculative defects. |
-| [game-direction](../skills/game-direction/SKILL.md) | Design and implement the core playable loop, rules and win conditions for an original indie, party or realistic game. |
-| [game-director](../skills/game-director/SKILL.md) | Integrate multiple game systems, coordinate shared 3D production, run the local test lab and evaluate project evidence. |
+| [game-direction](../skills/game-direction/SKILL.md) | Design or implement the core playable interaction, rules and win condition for an original 3D game of any style. |
+| [game-director](../skills/game-director/SKILL.md) | Integrate multiple existing game systems against one build or evaluate recorded evidence in the local test lab. |
 | [game-economy](../skills/game-economy/SKILL.md) | Model currencies, acquisition, sinks and upgrade affordability. |
 | [game-feel](../skills/game-feel/SKILL.md) | Tune input response, jumps, acceleration, feedback, hit-stop and controller vibration. |
 | [game-grading](../skills/game-grading/SKILL.md) | Tune game color grading, exposure, bloom and post-processing. |
@@ -51,8 +51,8 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [game-vehicles](../skills/game-vehicles/SKILL.md) | Implement arcade racing, driving physics and vehicle visuals. |
 | [gameplay-analytics](../skills/gameplay-analytics/SKILL.md) | Measure playtest outcomes, match balance, friction and cohorts. |
 | [gameplay-polish](../skills/gameplay-polish/SKILL.md) | Synchronize existing animation, sound, impact and recovery timing across an action. |
-| [graphics-performance](../skills/graphics-performance/SKILL.md) | Optimize rendering, GPU memory, frame pacing and upscaling. |
-| [hardware-profiles](../skills/hardware-profiles/SKILL.md) | Profile games across target hardware, presets, CPU, GPU and frame pacing. |
+| [graphics-performance](../skills/graphics-performance/SKILL.md) | Reduce a measured rendering cost in shaders, GPU memory, drawing, lighting or upscaling while preserving the approved look. |
+| [hardware-profiles](../skills/hardware-profiles/SKILL.md) | Identify CPU, GPU, memory or loading bottlenecks from target-device captures and set hardware-specific budgets. |
 | [horror-engineering](../skills/horror-engineering/SKILL.md) | Design horror encounters, pursuit, hiding, sensory cues and co-op fear. |
 | [human-centered-design](../skills/human-centered-design/SKILL.md) | Design game interactions around player intentions and context. |
 | [human-experience-audit](../skills/human-experience-audit/SKILL.md) | Audit a game from first launch through failure, recovery, return and exit. |
@@ -63,7 +63,7 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [mechanical-depth](../skills/mechanical-depth/SKILL.md) | Evaluate combinations, tradeoffs, strategy variety and dominant choices. |
 | [micro-interactions](../skills/micro-interactions/SKILL.md) | Polish feedback and transitions for buttons, pickups and player actions. |
 | [multi-perspective-review](../skills/multi-perspective-review/SKILL.md) | Review consequential changes from multiple player and production perspectives. |
-| [multiplayer-performance](../skills/multiplayer-performance/SKILL.md) | Build local and networked game rounds and optimize multiplayer synchronization. |
+| [multiplayer-performance](../skills/multiplayer-performance/SKILL.md) | Profile multiplayer tick cost, replication load, bandwidth and scaling while preserving session and round rules. |
 | [network-simulation](../skills/network-simulation/SKILL.md) | Implement server authority, prediction, interpolation, reconciliation and bounded lag compensation. |
 | [npc-companions](../skills/npc-companions/SKILL.md) | Develop companions, followers, rescue behavior and cooperative NPC interactions. |
 | [npc-crowds](../skills/npc-crowds/SKILL.md) | Build scalable background crowds, social reactions, witnesses and NPC routines. |
@@ -96,8 +96,8 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [replayability](../skills/replayability/SKILL.md) | Improve voluntary rematches, long-term goals and meaningful variation. |
 | [round-flow](../skills/round-flow/SKILL.md) | Implement minigame state machines, fair scoring, ties, quick rematches and spectator transitions. |
 | [save-integrity](../skills/save-integrity/SKILL.md) | Build resilient checkpoints, data migration, backup recovery and cloud save conflict handling. |
-| [scene-realism](../skills/scene-realism/SKILL.md) | Improve or build 3D game scenes, forest environments, racing visuals, wet materials, believable lighting, locomotion and chase cameras. Use for game graphics implementation or advice in Unity, Unreal, Godot, Three.js and Blender. |
-| [social-multiplayer](../skills/social-multiplayer/SKILL.md) | Design friend-group sessions, cooperative tasks, spectators and social feedback. |
+| [scene-realism](../skills/scene-realism/SKILL.md) | Build or improve a cohesive 3D game scene across geometry, materials, lighting and motion in Unity, Unreal, Godot, Three.js or Blender. Use for whole-scene implementation and visual direction. |
+| [social-multiplayer](../skills/social-multiplayer/SKILL.md) | Design friend-group and spectator interactions or check peer agreement on supplied roster and gameplay snapshots. |
 | [software-architecture](../skills/software-architecture/SKILL.md) | Define ownership and boundaries for game systems and scene lifetimes. |
 | [steam-readiness](../skills/steam-readiness/SKILL.md) | Prepare Windows builds, Steam integration and a commercial release evidence checklist. |
 | [technical-debt](../skills/technical-debt/SKILL.md) | Prioritize game maintenance, refactoring and recurring production risks. |
@@ -105,4 +105,4 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [visual-research](../skills/visual-research/SKILL.md) | Build sourced visual reference boards and art direction tests. |
 | [visual-review](../skills/visual-review/SKILL.md) | Inspect existing screenshots and footage for visual defects and verify matched fixes. |
 | [weather-effects](../skills/weather-effects/SKILL.md) | Implement game weather, clouds, wind and atmospheric effects. |
-| [workflow-coordination](../skills/workflow-coordination/SKILL.md) | Sequence dependent production tasks and assign file ownership when several systems share a project. |
+| [workflow-coordination](../skills/workflow-coordination/SKILL.md) | Order dependent jobs and resolve file ownership conflicts before several disciplines change the same project. |

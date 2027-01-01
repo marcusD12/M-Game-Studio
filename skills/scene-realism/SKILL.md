@@ -1,6 +1,6 @@
 ---
 name: scene-realism
-description: Improve or build 3D game scenes, forest environments, racing visuals, wet materials, believable lighting, locomotion and chase cameras. Use for game graphics implementation or advice in Unity, Unreal, Godot, Three.js and Blender.
+description: "Build or improve a cohesive 3D game scene across geometry, materials, lighting and motion in Unity, Unreal, Godot, Three.js or Blender. Use for whole-scene implementation and visual direction."
 ---
 # Realistic Game
 

@@ -1,6 +1,6 @@
 ---
 name: graphics-performance
-description: "Optimize rendering, GPU memory, frame pacing and upscaling."
+description: "Reduce a measured rendering cost in shaders, GPU memory, drawing, lighting or upscaling while preserving the approved look."
 ---
 # graphics performance
 

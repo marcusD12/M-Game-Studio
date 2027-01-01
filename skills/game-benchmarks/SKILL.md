@@ -1,6 +1,6 @@
 ---
 name: game-benchmarks
-description: "Benchmark games and detect performance regressions across quality presets."
+description: "Design repeatable gameplay routes and compare matched performance captures across builds or presets."
 ---
 # game benchmarks
 

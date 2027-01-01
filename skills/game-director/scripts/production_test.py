@@ -41,6 +41,41 @@ def verify():
         p=root/'suite.json'
         p.write_text(json.dumps(dict(schema=1,build='unit',scenario='duplicates',checks=[job])))
         assert next(suite(p))[1]=='incomplete'
+    # Do not let stale references or misspelled options confer approval.
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        path=root/'suite.json'
+        jobs=[]
+        def job(tool,data,**extra):jobs.append(dict(tool=tool,data=data,**extra))
+        timing=dict(target_fps=60,frame_ms=[12]*40)
+        for old in ['previous','measured']:
+            job('performance_analyzer',dict(timing,build=old),minimums=dict(mean_fps=60))
+        for _ in range(2):job('performance_analyzer',timing,id='reused',minimums=dict(mean_fps=60))
+        join=dict(event='join',seat=1,device=1)
+        job('controllers',dict(events=[join],expected_counts=2))
+        job('controllers',dict(events=[join,dict(join,event='leave',seat=2)]))
+        job('controllers',dict(events=[join,dict(join,event='leave')],expected_count=0))
+        job('localization',dict(base=dict(a='text'),translated=dict(a='text'),bounds=[dict(id='old',text_width=10,width=50,text_height=10,height=20)]))
+        job('quality',dict(criteria=[dict(name='x',weight=1,rating=4,evidence='fixture',human_require=True)]),minimums=dict(coverage=1))
+        job('map_validator',dict(grid=['SE#.'],require_all_cell=True))
+        job('asset_auditor',dict(assets,total_budget_byte=80))
+        path.write_text(json.dumps(dict(schema=1,build='measured',scenario='identity',checks=jobs)))
+        assert [x[1] for x in suite(path)]==['incomplete','pass']+['incomplete']*3+['fail','pass']+['incomplete']*4
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        for i in range(4):Image.new('RGB',(32,32),(i,0,0)).save(root/f'{i}.png')
+        path=root/'suite.json'
+        jobs=[]
+        first=dict(frame=1,before='0.png',after='1.png')
+        for second in [dict(first,frame=2),dict(frame=2,before='2.png',after='3.png')]:
+            job('paired_render',dict(first=1,count=2,pairs=[first,second]),maximums=dict(peak_mae=5))
+        job('sequence',dict(frames=['0.png','1.png','2.png'],region=[.4,.4,30.4,30.4]),maximums=dict(peak_delta=5))
+        job('image',dict(baseline='0.png',current='1.png',max_fraction=True))
+        job('image',dict(baseline='0.png',current='./0.png'))
+        job('image',dict(baseline='0.png',current='1.png',max_fraction=0))
+        path.write_text(json.dumps(dict(schema=1,build='synthetic',scenario='images',checks=jobs)))
+        assert [x[1] for x in suite(path)]==['incomplete','pass','incomplete','incomplete','incomplete','fail']
     result=score({'game-physics/explicit':['unknown','unknown']})
     assert result['unknown']==['unknown'] and result['duplicate_cases']==['game-physics/explicit']
     assert result['extra']==result['missing']==1 and result['exact']==0

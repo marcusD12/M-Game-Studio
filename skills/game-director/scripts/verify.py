@@ -16,10 +16,33 @@ def verify():
             bad+=hit!=expected
     print('threshold cases',total,'errors',bad)
     assert total==315005 and bad==0
-    for p in ROOT.glob('*/examples/*.json'):
-        if p.parent.parent.name!='game-director':
-            result=run(p.stem,json.loads(p.read_text()))
-            assert result
+    # A nonempty failure object is truthy. Check actual findings at both entry points.
+    expected={
+        'multiplayer_validator':('fail',lambda x:x['issues']==[[12,'divergence']]),
+        'map_validator':('pass',lambda x:x['paths'][0]['exit_steps']==[6]),
+        'build_auditor':('fail',lambda x:sorted(i[1] for i in x['issues'])==['case','excluded']),
+        'save_validator':('fail',lambda x:x['issues']==[['migrate','coins']]),
+        'asset_auditor':('fail',lambda x:{i[1] for i in x['issues']}=={'rights unclear','over budget'}),
+        'balance_analyzer':('measured',lambda x:x['A']['draws']==1 and x['B']['wins']==0),
+        'performance_analyzer':('measured',lambda x:x['episode_count']==1 and x['over_budget']==2),
+        'difficulty_analyzer':('measured',lambda x:[v['spike'] for v in x]==[False,True]),
+        'dialogue_auditor':('measured',lambda x:x['repeats']==[['A',1,2]]),
+        'economy_simulator':('measured',lambda x:0<x['reached']<x['runs'] and 1<=x['median_turn']<=24)}
+    with tempfile.TemporaryDirectory() as td:
+        jobs=[];observations=[]
+        for p in sorted(ROOT.glob('*/examples/*.json')):
+            if p.parent.parent.name=='game-director':continue
+            data=json.loads(p.read_text())
+            result=run(p.stem,data)
+            assert expected[p.stem][1](result),p.stem
+            jobs.append(dict(tool=p.stem,id=p.stem,data=data))
+            observations.append(result)
+        assert sorted(expected)==sorted(j['tool'] for j in jobs)
+        test=Path(td)/'suite.json'
+        test.write_text(json.dumps(dict(schema=1,build='synthetic',scenario='adapter parity',checks=jobs)))
+        for job,result,(label,status,report) in zip(jobs,observations,suite(test),strict=True):
+            assert status==expected[job['tool']][0] and report==result and job['id'] in label
+        print('10 analyzer contracts and integrated findings agreed')
     assert simulate(6,100)['ok']
     p=HERE.parent/'examples'/'round.json'
     assert all(v[1]=='pass' for v in suite(p))

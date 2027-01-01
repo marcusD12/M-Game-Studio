@@ -30,7 +30,15 @@ Tools accept the 10 existing JSON analyzer stems and their sibling examples. Add
 - localization accepts optional bounds array containing id, text_width, width, text_height, height. Compare named placeholders and actual text measurements. Manually check mixed Arabic, numbers and player names for joining and direction. Pseudo-localization catches expansion only.
 - quality uses the supplied weighting, scores 0–4 and evidence labels. Set required and minimum on mandatory criteria. Missing human evidence cannot be replaced with bots. Do not certify a release from the weighted subtotal.
 
+## Evidence integrity in 12.0.6
+
+- Give repeated tools distinct string check IDs. Duplicate IDs invalidate every affected row. When a top-level payload build is supplied, the suite compares it to its build before dispatch. Without a build tag the source cannot be independently attributed. Use one scenario per suite.
+- A leave record may omit its seat. A supplied seat must match the device. Use expected_count for the final roster. Match each bounds ID to a key in the base locale. Use integer pixel boxes, numeric tolerances and distinct files across a declared comparison range.
+- For controller, map and asset checks put extra context under metadata. Supply require_all_cells as a boolean and total_budget_bytes as an integer. A quality criterion accepts name, weight, rating, evidence, source, human_required, required, minimum and metadata. Unknown options there invalidate the evidence. Keep project context in metadata.
+
 ## Routing evaluation
+
+Use python scripts/routing.py --handoffs to export the task pairs in handoffs.md. Each pair tests the lead first, then a different consumer. The lead case tests stopping before the extra request. The transfer case tests both in order. Collect actual choices for fresh prompts separately. Run python scripts/routing.py --handoffs --observed FILE for these IDs only. Duplicate JSON keys are rejected. The standard 800-case mode keeps its previous IDs and unordered comparison. Record the plugin version with observations and recapture if any prompt changes.
 python scripts/routing.py emits 800 starter cases to stdout. Capture the output as JSON. These are templates derived from descriptions, not an independent benchmark. Replace paraphrases with real held-out user phrasings before evaluating a host. Never expose expected answers to the evaluated agent. Feed a separate JSON object mapping case IDs to observed workflow name arrays via --observed FILE. Exact-match scoring is diagnostic only. Grade file scope, side effects, actual outcomes and skipped tasks separately. Never run real edits on a live project as a routing test.
 
 ## Further references
@@ -97,7 +105,7 @@ Read ../../scene-realism/references/character-replacement.md for the two Blender
 
 Review the ground file separately. The browser_pacing validator recognizes the 10.6 creek-ranger route with 80 poses and requires coverage of at least 75 distinct poses in addition to the general timing checks. The original 10.5 route keeps its 240 poses and previous thresholds. Do not reuse the original walk_mechanics thresholds for a partial shot. Run scripts/skin_test.py and scripts/field_test.py for regression controls.
 
-## 12.0.5 production checks
+## 12.0.6 production checks
 
 - Reject negative ticks, repeated map seed identifiers and unknown multiplayer options. Use peers, ticks and optional integer_fields at the top level. Put run metadata outside the payload. Keep identifiers consistent across runs.
 - For browser_pacing, retain callback, CPU and GPU samples in submission order. Record zero-based submission IDs when available. Legacy samples must match distinct visits in order. CPU work before the final callback must fit the measured interval span with 2 ms for timer rounding. Treat the last submission as a boundary sample. Capture stalls separately. A plausible trace still needs device provenance.

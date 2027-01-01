@@ -133,7 +133,9 @@ def localization(d):
         t=target.get(k,'')
         if not t.strip():issues.append([k,'missing'])
         elif placeholders(s)!=placeholders(t):issues.append([k,'placeholders'])
+    if not isinstance(d.get('bounds',[]),list):raise ValueError('bounds must be an array')
     for row in d.get('bounds',[]):
+        if row['id'] not in base:raise ValueError('bounds refer to an unknown string')
         for k in ('text_width','width','text_height','height'):
             v=row[k]
             if type(v) not in (int,float) or not math.isfinite(v) or v<0:raise ValueError('invalid text bounds')
@@ -141,6 +143,7 @@ def localization(d):
     return dict(ok=not issues,issues=issues,scope='strings and supplied measurements only')
 
 def controllers(d):
+    if set(d)-{'events','expected_count','metadata'}:raise ValueError('unknown controller option')
     seats={};issues=[]
     if 'expected_count' in d and (type(d['expected_count'])!=int or d['expected_count']<0):raise ValueError('invalid expected count')
     def valid_id(x):
@@ -157,12 +160,15 @@ def controllers(d):
         dev,kind=e['device'],e['event']
         if not valid_id(dev) or (kind in ('join','action') and not valid_id(e.get('seat'))):raise ValueError('invalid device or seat at event '+str(i))
         remember('device',dev)
-        if kind in ('join','action'):remember('seat',e['seat'])
+        if 'seat' in e:
+            if not valid_id(e['seat']):raise ValueError('invalid seat')
+            remember('seat',e['seat'])
         if kind=='join':
             if dev in seats or e['seat'] in seats.values():issues.append([i,'duplicate binding'])
             else:seats[dev]=e['seat']
         elif kind=='leave':
             if dev not in seats:issues.append([i,'unknown device'])
+            elif 'seat' in e and seats[dev]!=e['seat']:issues.append([i,'wrong seat on leave'])
             else:del seats[dev]
         elif kind=='action':
             if dev not in seats or seats[dev]!=e['seat']:issues.append([i,'wrong seat'])
@@ -192,18 +198,20 @@ def inspect_asset(p):
 
 def image_check(d,path):
     from PIL import Image,ImageChops
-    with Image.open(path(d['baseline'])) as left,Image.open(path(d['current'])) as right:
+    baseline,current=path(d['baseline']),path(d['current'])
+    if baseline==current:raise ValueError('baseline must be a separate capture')
+    with Image.open(baseline) as left,Image.open(current) as right:
         if left.size!=right.size:return dict(ok=False,issue='resolution mismatch')
         w,h=left.size
         x,y,X,Y=d.get('region',[0,0,w,h])
-        if not 0<=x<X<=w or not 0<=y<Y<=h:raise ValueError('invalid region')
+        if any(type(n)!=int for n in (x,y,X,Y)) or not 0<=x<X<=w or not 0<=y<Y<=h:raise ValueError('invalid region')
         r=(x,y,X,Y)
         delta=ImageChops.difference(left.convert('RGBA').crop(r),right.convert('RGBA').crop(r))
         bands=delta.split()
         mx=bands[0]
         for band in bands[1:]:mx=ImageChops.lighter(mx,band)
         threshold=d.get('tolerance',0); limit=d.get('max_fraction',0)
-        if not 0<=threshold<=255 or not 0<=limit<=1:raise ValueError('invalid tolerance')
+        if type(threshold) not in (int,float) or type(limit) not in (int,float) or not 0<=threshold<=255 or not 0<=limit<=1:raise ValueError('invalid tolerance')
         changed=sum(mx.histogram()[int(threshold)+1:])/((X-x)*(Y-y))
         return dict(ok=changed<=limit,region=r,changed_fraction=changed)
 
@@ -231,6 +239,8 @@ def extra(n,d):
         weights=0; observed=0; points=0; blockers=[];names=set()
         if not d['criteria']:raise ValueError('no criteria')
         for item in d['criteria']:
+            if set(item)-{'name','weight','rating','evidence','source','human_required','minimum','required','metadata'}:
+                raise ValueError('unknown criterion option')
             label=item['name']
             if not isinstance(label,str) or not label.strip() or label.strip().casefold() in names:raise ValueError('unique named criteria required')
             names.add(label.strip().casefold())
@@ -379,13 +389,22 @@ def suite(file):
         return json.loads(source.read_text(encoding='utf-8-sig'),object_pairs_hook=unique_fields)
     data=read_evidence(file)
     if not isinstance(data,dict) or type(data.get('schema')) is not int or data['schema']!=1 or not isinstance(data.get('checks'),list) or not data['checks'] or any(not isinstance(data.get(k),str) or not data[k].strip() for k in ('build','scenario')):raise ValueError('invalid suite')
+    from collections import Counter
+    ids=Counter(j['id'] for j in data['checks'] if isinstance(j,dict) and isinstance(j.get('id'),str))
     for i,job in enumerate(data['checks']):
         name='invalid check'
         try:
             if not isinstance(job.get('tool'),str) or not job['tool']:raise ValueError('missing tool')
             name=job['tool']
+            if 'id' in job:
+                k=job['id']
+                if not isinstance(k,str) or not k.strip() or k!=k.strip() or ids[k]!=1:raise ValueError('need a unique check id')
             if ('data' in job)==('file' in job):raise ValueError('choose exactly one evidence source')
             d=job['data'] if 'data' in job else read_evidence(path(job['file']))
+            # One build per suite. Strip explicit provenance before strict analyzer validation.
+            if isinstance(d,dict) and 'build' in d:
+                if d['build']!=data['build']:raise ValueError('evidence belongs to another build')
+                d={key:value for key,value in d.items() if key!='build'}
             status,v=summarize(name,d,path)
             json.dumps(v,allow_nan=False)
             if set(job)-{'data','file','tool','limits','minimums','maximums','name','id','description'}:raise ValueError('unknown check option')
@@ -408,7 +427,9 @@ def suite(file):
                 if status=='measured' and not (name in ('scene3d','walk_mechanics','character_skin') and v.get('art_review')):status='pass'
         except (ImportError,OSError) as exc:status,v='blocked',str(exc)
         except Exception as exc:status,v='incomplete',str(exc)
-        yield f'{i+1}. {name}',status,v
+        tag=job.get('id',job.get('name')) if isinstance(job,dict) else None
+        suffix=f' [{tag}]' if isinstance(tag,str) and tag.strip() else ''
+        yield f'{i+1}. {name}{suffix}',status,v
 
 def save_report(out,title,results):
     out.mkdir(parents=True,exist_ok=False)
