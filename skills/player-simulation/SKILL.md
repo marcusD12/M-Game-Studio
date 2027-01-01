@@ -4,8 +4,7 @@ description: "Exercise gameplay with deterministic simulated player profiles."
 ---
 # player simulation
 
-For game worlds, demonstrations, stills and cinematics use actual 3D geometry, materials, light and camera perspective, including stylized projects. Never substitute flat illustration, sprites or image warping for a 3D scene. Follow ../scene-realism/references/visual-production.md whenever producing visuals.
-Preserve the user's art direction, approved features and project edits. Genre never dictates style. Identify the player's goal and the specific frustration or opportunity. Verify the affected path and recovery when possible. State what remains untested. Keep original work distinct from reference material.
+Preserve approved behavior and art direction. Use real 3D for scenes. Verify changes and recovery in the target project. Label untested claims. For shared work follow ../game-director/references/integration.md once. For visual production see ../scene-realism/references/visual-production.md.
 
 ## Apply
 Use legal game inputs and a seeded scenario. Implement beginner, speedrunner, explorer, tutorial skipper, repeated disconnect, low bandwidth, unusual interactions and boundary-seeking policies as relevant. Bound steps and idle loops. Record seed, build, input trace and invariant checks.
@@ -15,5 +14,3 @@ Assert progress or valid exit, reachable controls, stable ownership and safe rec
 
 ## Further reading
 https://gamesuserresearch.com/choose-the-right-playtest-method/
-
-For integrated evidence use game-director and its references/operations.md. Keep fixture, engine, packaged and human tests separate.

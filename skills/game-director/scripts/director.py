@@ -294,7 +294,7 @@ def suite(file):
         if not p.is_relative_to(base):raise ValueError('file outside evidence directory')
         return p
     data=json.loads(file.read_text(encoding='utf-8-sig'))
-    if data['schema']!=1 or not data['checks'] or not data['build'] or not data['scenario']:raise ValueError('invalid suite')
+    if not isinstance(data,dict) or type(data.get('schema')) is not int or data['schema']!=1 or not isinstance(data.get('checks'),list) or not data['checks'] or any(not isinstance(data.get(k),str) or not data[k].strip() for k in ('build','scenario')):raise ValueError('invalid suite')
     for i,job in enumerate(data['checks']):
         name='invalid check'
         try:
@@ -326,13 +326,15 @@ def suite(file):
 
 def save_report(out,title,results):
     out.mkdir(parents=True,exist_ok=False)
-    report=dict(schema=1,toolkit='12.0.0',scenario=title,checks=results)
+    manifest=ROOT.parent/'plugin.json'
+    version=json.loads(manifest.read_text(encoding='utf8')).get('version','unknown') if manifest.is_file() else 'unpackaged'
+    report=dict(schema=1,toolkit=version,scenario=title,checks=results)
     (out/'results.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf8')
     esc=html.escape
     blocks=''.join('<details data-status="'+s+'"><summary><b>'+s+'</b> '+esc(k)+'</summary><pre>'+esc(json.dumps(v,indent=2,ensure_ascii=False))+'</pre></details>' for k,s,v in results)
-    ui="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Realistic Game 12.0</title>
+    ui="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Realistic Game """+esc(version)+"""</title>
 <style>body{background:#10232d;color:#eef6f1;font:16px system-ui;max-width:920px;margin:6vh auto;padding:0 18px}small,b{color:#74e7c1}details{padding:16px;border-bottom:1px solid #41606e}summary,select{cursor:pointer}b{display:inline-block;width:110px;text-transform:uppercase;font-size:13px}details:not([data-status=pass]) b{color:#ffc06d}pre{overflow:auto}select{padding:8px}</style>
-<small>REALISTIC GAME / 12.0 • LOCAL EVIDENCE</small><h1>"""+esc(title)+"""</h1><p>Results apply only to these checks. Measured values are observations. Inspect any art_review flags even when numerical budgets are met. A pass applies only to the supplied checks.</p>
+<small>REALISTIC GAME / """+esc(version)+""" • LOCAL EVIDENCE</small><h1>"""+esc(title)+"""</h1><p>Results apply only to these checks. Measured values are observations. Inspect any art_review flags even when numerical budgets are met. A pass applies only to the supplied checks.</p>
 <select onchange="document.querySelectorAll('details').forEach(e=>e.hidden=this.value!='all'&&e.dataset.status!=this.value)"><option>all</option><option>pass</option><option>fail</option><option>incomplete</option><option>blocked</option><option>measured</option></select>"""+blocks
     (out/'dashboard.html').write_text(ui,encoding='utf8')
     print(out,[(k,s) for k,s,_ in results])

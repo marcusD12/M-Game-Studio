@@ -13,7 +13,7 @@
     "capabilities": []
   },
   "name": "realistic-game",
-  "version": "12.0.1",
+  "version": "12.0.2",
   "description": "Create original 3D games and cinematic renders, inspect scene geometry and verify playable rounds.",
   "author": {
     "name": "marcus D12"

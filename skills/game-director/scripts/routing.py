@@ -26,7 +26,7 @@ def score(actual):
     errors=[]
     for k,v in actual.items():
         if not isinstance(v,list) or any(type(s)!=str for s in v):raise ValueError('expected workflow list')
-        if set(v)!=set(tests[k]['expected']):errors.append(dict(id=k,expected=tests[k]['expected'],selected=v))
+        if len(v)!=len(set(v)) or set(v)!=set(tests[k]['expected']):errors.append(dict(id=k,expected=tests[k]['expected'],selected=v))
     return dict(total=len(tests),observed=len(actual),exact=len(actual)-len(errors),unrun=len(tests)-len(actual),mismatches=errors)
 if __name__=='__main__':
     p=argparse.ArgumentParser()

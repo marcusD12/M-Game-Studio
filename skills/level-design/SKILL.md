@@ -4,8 +4,7 @@ description: "Block out routes, landmarks, encounters, sightlines and balanced m
 ---
 # level design
 
-For game worlds, demonstrations, stills and cinematics use actual 3D geometry, materials, light and camera perspective, including stylized projects. Never substitute flat illustration, sprites or image warping for a 3D scene. Follow ../scene-realism/references/visual-production.md whenever producing visuals.
-Preserve the user's art direction, approved features and project edits. Genre never dictates style. Identify the player's goal and the specific frustration or opportunity. Verify the affected path and recovery when possible. State what remains untested. Keep original work distinct from reference material.
+Preserve approved behavior and art direction. Use real 3D for scenes. Verify changes and recovery in the target project. Label untested claims. For shared work follow ../game-director/references/integration.md once. For visual production see ../scene-realism/references/visual-production.md.
 
 ## Apply
 Draw a directed route graph with each gate, return shortcut, viewpoint, encounter and rest. Establish one clear spatial anchor at each confusing junction. Compare fast exposed routes against slower protected ones. Use contrast, elevation and sound sparingly. Read references/levels.md for ten exercises.

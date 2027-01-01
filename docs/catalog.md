@@ -7,7 +7,7 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | Skill | When to use it |
 | --- | --- |
 | [accessible-localization](../skills/accessible-localization/SKILL.md) | Build accessible controls, readable subtitles and Arabic and English localization. |
-| [adaptive-audio](../skills/adaptive-audio/SKILL.md) | Design interactive music, state transitions, audio priorities and spatial mixing. |
+| [adaptive-audio](../skills/adaptive-audio/SKILL.md) | Manage adaptive music, mix priorities, ducking and transitions between gameplay states. |
 | [advanced-motion](../skills/advanced-motion/SKILL.md) | Choose motion matching, retargeting, procedural climbing and synchronized character interactions. |
 | [anti-vibe-coding](../skills/anti-vibe-coding/SKILL.md) | Detect generic AI touches, shallow prototypes, misleading features and disconnected game systems. |
 | [asset-check](../skills/asset-check/SKILL.md) | Validate game assets, UVs, topology, imports and usage rights. |
@@ -30,13 +30,13 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [environmental-storytelling](../skills/environmental-storytelling/SKILL.md) | Communicate story through places, objects and contextual reactions. |
 | [feature-preservation](../skills/feature-preservation/SKILL.md) | Protect previously approved behaviors during game changes. |
 | [game-animation](../skills/game-animation/SKILL.md) | Implement game locomotion, IK, secondary movement and responsive animation. |
-| [game-audio](../skills/game-audio/SKILL.md) | Design gameplay feedback, spatial sound and environmental acoustics. |
+| [game-audio](../skills/game-audio/SKILL.md) | Implement gameplay sound effects, spatial emitters, occlusion and environmental acoustics. |
 | [game-benchmarks](../skills/game-benchmarks/SKILL.md) | Benchmark games and detect performance regressions across quality presets. |
 | [game-bots](../skills/game-bots/SKILL.md) | Create fair replacement players and evaluate learned agents against scripted game bots. |
 | [game-camera](../skills/game-camera/SKILL.md) | Design gameplay cameras, shared party framing and cinematic shots. |
 | [game-critic](../skills/game-critic/SKILL.md) | Critique a playable game or footage without automatic praise or speculative defects. |
-| [game-direction](../skills/game-direction/SKILL.md) | Design and build original fun indie games, party minigames, realistic games or hybrids. Choose art direction and implement a playable loop. |
-| [game-director](../skills/game-director/SKILL.md) | Coordinate 3D game development and cinematic rendering, run the Realistic Game local test lab, scan projects, evaluate gameplay evidence and generate QA dashboards. |
+| [game-direction](../skills/game-direction/SKILL.md) | Design and implement the core playable loop, rules and win conditions for an original indie, party or realistic game. |
+| [game-director](../skills/game-director/SKILL.md) | Integrate multiple game systems, coordinate shared 3D production, run the local test lab and evaluate project evidence. |
 | [game-economy](../skills/game-economy/SKILL.md) | Model currencies, acquisition, sinks and upgrade affordability. |
 | [game-feel](../skills/game-feel/SKILL.md) | Tune input response, jumps, acceleration, feedback, hit-stop and controller vibration. |
 | [game-grading](../skills/game-grading/SKILL.md) | Tune game color grading, exposure, bloom and post-processing. |
@@ -46,11 +46,11 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [game-materials](../skills/game-materials/SKILL.md) | Create game shaders, stylized surfaces and physically based materials. |
 | [game-physics](../skills/game-physics/SKILL.md) | Build playful or realistic collisions, destruction, fluids and deformation. |
 | [game-regression](../skills/game-regression/SKILL.md) | Compile, launch, automate gameplay checks and isolate regressions in game projects. |
-| [game-showcase](../skills/game-showcase/SKILL.md) | Produce synchronized gameplay comparison videos and staged graphics wipes. |
+| [game-showcase](../skills/game-showcase/SKILL.md) | Produce synchronized gameplay comparison videos and staged graphics wipes from matching replay timelines. |
 | [game-toolchain](../skills/game-toolchain/SKILL.md) | Coordinate Codex, engine editors, Blender, MCP tools and asset generation without duplicate or unsupported actions. |
 | [game-vehicles](../skills/game-vehicles/SKILL.md) | Implement arcade racing, driving physics and vehicle visuals. |
 | [gameplay-analytics](../skills/gameplay-analytics/SKILL.md) | Measure playtest outcomes, match balance, friction and cohorts. |
-| [gameplay-polish](../skills/gameplay-polish/SKILL.md) | Polish game feel and timing without sacrificing responsiveness. |
+| [gameplay-polish](../skills/gameplay-polish/SKILL.md) | Synchronize existing animation, sound, impact and recovery timing across an action. |
 | [graphics-performance](../skills/graphics-performance/SKILL.md) | Optimize rendering, GPU memory, frame pacing and upscaling. |
 | [hardware-profiles](../skills/hardware-profiles/SKILL.md) | Profile games across target hardware, presets, CPU, GPU and frame pacing. |
 | [horror-engineering](../skills/horror-engineering/SKILL.md) | Design horror encounters, pursuit, hiding, sensory cues and co-op fear. |
@@ -103,6 +103,6 @@ Press **Ctrl+F** or **Cmd+F** to search by task, engine or skill name. Try *ligh
 | [technical-debt](../skills/technical-debt/SKILL.md) | Prioritize game maintenance, refactoring and recurring production risks. |
 | [unexpected-play](../skills/unexpected-play/SKILL.md) | Stress unusual player inputs, interrupted transitions and multiplayer edge cases. |
 | [visual-research](../skills/visual-research/SKILL.md) | Build sourced visual reference boards and art direction tests. |
-| [visual-review](../skills/visual-review/SKILL.md) | Inspect game screenshots and gameplay videos, rank visual defects, verify animation, and produce synchronized before-and-after renders or wipe videos for game graphics work. |
+| [visual-review](../skills/visual-review/SKILL.md) | Inspect existing screenshots and footage for visual defects and verify matched fixes. |
 | [weather-effects](../skills/weather-effects/SKILL.md) | Implement game weather, clouds, wind and atmospheric effects. |
-| [workflow-coordination](../skills/workflow-coordination/SKILL.md) | Order dependencies and coordinate game production work without overwrites. |
+| [workflow-coordination](../skills/workflow-coordination/SKILL.md) | Sequence dependent production tasks and assign file ownership when several systems share a project. |
