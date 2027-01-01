@@ -5,7 +5,7 @@ Run from the game-director directory of the fully materialized plugin. Keep all 
 ## Commands
 - python scripts/verify.py runs numerical, scenario and regression fixtures without loading a game.
 - python scripts/director.py scan PATH_TO_PROJECT --out inventory-01 lists project markers, top-level declared package names and asset counts. It does not install or inspect the contents of dependencies.
-- python scripts/director.py lab --repeat 3 --out lab-01 runs 18 four-process sessions and one input probe. Requires godot or godot4 for Godot 4.x. The local fixture injects duplicate host grants and a client fault. A pass means the expected fault classification was observed. It does not prove a user's multiplayer game works.
+- python scripts/director.py lab --repeat 3 --out lab-01 runs 24 four-process sessions and one input probe. Requires godot or godot4 for Godot 4.x. The local fixture verifies one score after three peers each retry. Separate cases inject duplicate host grants and a client fault. A pass means the expected fault classification was observed. It does not prove a user's multiplayer game works.
 - python scripts/director.py simulate --seed 6 --out sim-01 exercises a synthetic input ownership model. It has no access to the game.
 - python scripts/director.py suite examples/round.json --out round-01 evaluates supplied records.
 - python scripts/director.py suite examples/recovery.json --out recovery-01 checks interruption, save continuation, network acknowledgements, evidence coverage and memory.
@@ -96,3 +96,35 @@ Read ../../scene-realism/references/character-replacement.md for the two Blender
     {"tool":"character_skin","file":"skin-report.json","minimums":{"frames":80},"maximums":{"max_influences":4,"peak_extension_mm":20}}
 
 Review the ground file separately. The browser_pacing validator recognizes the 10.6 creek-ranger route with 80 poses and requires coverage of at least 75 distinct poses in addition to the general timing checks. The original 10.5 route keeps its 240 poses and previous thresholds. Do not reuse the original walk_mechanics thresholds for a partial shot. Run scripts/skin_test.py and scripts/field_test.py for regression controls.
+
+## 12.0.4 production checks
+
+Run from game-director. Use the project's own hardware budgets and show unrun columns. Never extrapolate smoke results into a playable game or visual quality claim.
+
+- python scripts/production_test.py exercises five small scenario groups with injected faults. Run the existing field, skin, realism, integration and stability fixtures separately.
+- node scripts/soak_test.js checks 480 wet and dry resets with 864,000 simulation ticks. Heap samples include garbage collection. Do not equate elapsed simulated time with wall time.
+- Copy scripts/lifecycle.gd to a disposable empty Godot 4 project with project.godot. Run godot --headless --path PATH --script lifecycle.gd and inspect the exit code and final JSON. It queues 2,000 hierarchies for deletion and checks live and orphan counts at intervals. Static bytes are context only. This does not cover graphics resources.
+- The memory analyzer supports maximums.peak_growth_mb above its first sample as well as end growth and peak_mb. Capture a warmed starting point and compare equivalent states. A rising peak alone cannot show retained allocations.
+- asset_auditor accepts optional total_budget_bytes for inventory file sizes alongside max_bytes per entry. Runtime residency needs separate measurements including texture formats, mip levels, streamed geometry and shared materials.
+- Recovery compares complete non-null subtrees. For nullable top-level fields use save_validator with a nullable array. Avoid duplicate case IDs and JSON keys. Reject truncated saves, reload the last verified checkpoint and compare the following event in a disposable copy.
+- Routing diagnostics separate missing, extra, repeated and unknown selections. Analyze held-out prompts, redact fixture labels, keep explicit mandates and compare the actual touched files. No selection is inferred from a template.
+
+### On-device benchmark matrix
+
+For each applicable row fix build, input replay, resolution, device, seed and clock. Capture input-to-action, audio event timing, frame intervals, memory at matched checkpoints, and a camera path with close and distant views. Record cold and warm runs separately. Test at 30, 60 and 120 minutes on target hardware. Repeat with one controlled change, preserving unrelated actions. Pair every synthetic test with a project capture before rating a game.
+
+| Scenario | Primary owner | Required replay and human check |
+| --- | --- | --- |
+| High-end 3D | scene-realism | Cross an indoor/outdoor streaming boundary twice. Inspect skin, garment intersections, gait, reflections, skyline and LOD transitions at matching frames. |
+| Party | local-input | Join four seats, disconnect, reassign, rematch twice. Check that score, sound and haptics fire once and controls stay responsive. |
+| Horror | npc-perception | Break sight, cross an occluding door and retreat. Verify last observation, obstruction, directional cues and escape readability. |
+| Racing | game-vehicles | Brake and slalom wet and dry, reload a gate. Compare wheel slip, tire contact, stopping distance and engine load against the same replay. |
+| Online co-op | online-sessions | Transfer ownership under delay, retry, disconnect and rejoin. Verify no duplicate score or stale control. Measure an actual remote connection separately. |
+
+Compare frame-time percentiles and worst frames to the project budget. Identify CPU, GPU or streaming pressure before changing settings. For GPU pressure compare fog, reflections and shadows individually. For CPU pressure inspect update frequency and object counts. For streaming pressure inspect residency and asset churn. Keep the approved art and accessibility settings. Restore the baseline if a change hurts readability or does not fix the measured issue.
+
+Profile the target player build using Unity Profiler or Unreal Insights allocation traces as applicable. Separate editor overhead and development instrumentation from retail results. A Godot fixture is independent evidence.
+- https://docs.unity3d.com/Manual/profiler-profiling-applications.html
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/memory-insights-in-unreal-engine
+- https://docs.godotengine.org/en/stable/classes/class_performance.html
+- https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/cancelScheduledValues

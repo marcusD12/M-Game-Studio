@@ -23,11 +23,18 @@ def cases():
 def score(actual):
     tests={t['id']:t for t in cases()}
     if not isinstance(actual,dict) or not actual or set(actual)-set(tests):raise ValueError('unknown or empty case set')
-    errors=[]
+    errors=[];unknown=set();duplicates=[];extra=0;missing=0
+    known={x for case in tests.values() for x in case['expected']}
     for k,v in actual.items():
         if not isinstance(v,list) or any(type(s)!=str for s in v):raise ValueError('expected workflow list')
-        if len(v)!=len(set(v)) or set(v)!=set(tests[k]['expected']):errors.append(dict(id=k,expected=tests[k]['expected'],selected=v))
-    return dict(total=len(tests),observed=len(actual),exact=len(actual)-len(errors),unrun=len(tests)-len(actual),mismatches=errors)
+        selected=set(v)
+        expected=set(tests[k]['expected'])
+        unknown.update(selected-known)
+        if len(v)!=len(selected):duplicates.append(k)
+        extra+=len(selected-expected)
+        missing+=len(expected-selected)
+        if len(v)!=len(selected) or selected!=expected:errors.append(dict(id=k,expected=tests[k]['expected'],selected=v))
+    return dict(total=len(tests),observed=len(actual),exact=len(actual)-len(errors),unrun=len(tests)-len(actual),mismatches=errors,unknown=sorted(unknown),duplicate_cases=duplicates,extra=extra,missing=missing)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--observed',type=Path)

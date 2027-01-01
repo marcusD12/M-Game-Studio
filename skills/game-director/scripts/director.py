@@ -255,12 +255,22 @@ def extra(n,d):
             if current!=event['observed']:return dict(ok=False,index=i,expected=current,replay=d['events'][:i+1])
         return dict(ok=current==d['final'],visited=seen)
     if n=='recovery':
-        if not d['pairs'] or not d['fields']:raise ValueError('require pairs and fields')
+        fields=d['fields']
+        if not isinstance(d['pairs'],list) or not d['pairs'] or not isinstance(fields,list) or not fields:
+            raise ValueError('require arrays of pairs and fields')
+        if any(not isinstance(k,str) or not k.strip() for k in fields) or len(set(fields))!=len(fields):
+            raise ValueError('expected distinct named save fields')
+        def snapshot(value):
+            if value is None:raise ValueError('missing nested recovery value')
+            if isinstance(value,(list,dict)):
+                for child in (value.values() if isinstance(value,dict) else value):snapshot(child)
         for i,pair in enumerate(d['pairs']):
             for k in d['fields']:
                 a,b=pair['continuous'][k],pair['reloaded'][k]
-                if a is None or b is None:raise ValueError('missing field')
-                if json.dumps(a,sort_keys=True)!=json.dumps(b,sort_keys=True):return dict(ok=False,index=i,field=k)
+                snapshot(a)
+                snapshot(b)
+                if json.dumps(a,sort_keys=True,allow_nan=False)!=json.dumps(b,sort_keys=True,allow_nan=False):
+                    return dict(ok=False,index=i,field=k)
         return dict(ok=True)
     raise ValueError('unknown check')
 
@@ -338,7 +348,9 @@ def summarize(name,d,path):
     elif name=='memory':
         values=d['resident_mb']
         if len(values)<2 or any(type(x) not in [int,float] or x<0 or not math.isfinite(x) for x in values):raise ValueError('invalid samples')
-        v=dict(peak_mb=max(values),growth_mb=values[-1]-values[0],scope='growth alone does not establish a leak')
+        v=dict(peak_mb=max(values),growth_mb=values[-1]-values[0],
+               peak_growth_mb=max(values)-values[0],samples=len(values),
+               scope='growth alone does not establish a leak')
     else:v=run(name,d)
     if name=='multiplayer_validator' and any(i[1]=='incomplete' for i in v['issues']):return 'incomplete',v
     if isinstance(v,dict) and type(v.get('ok'))==bool:return ('pass' if v['ok'] else 'fail'),v
@@ -350,7 +362,15 @@ def suite(file):
         p=(base/x).resolve()
         if not p.is_relative_to(base):raise ValueError('file outside evidence directory')
         return p
-    data=json.loads(file.read_text(encoding='utf-8-sig'))
+    def unique_fields(items):
+        record={}
+        for key,value in items:
+            if key in record:raise ValueError('duplicate evidence key '+key)
+            record[key]=value
+        return record
+    def read_evidence(source):
+        return json.loads(source.read_text(encoding='utf-8-sig'),object_pairs_hook=unique_fields)
+    data=read_evidence(file)
     if not isinstance(data,dict) or type(data.get('schema')) is not int or data['schema']!=1 or not isinstance(data.get('checks'),list) or not data['checks'] or any(not isinstance(data.get(k),str) or not data[k].strip() for k in ('build','scenario')):raise ValueError('invalid suite')
     for i,job in enumerate(data['checks']):
         name='invalid check'
@@ -358,7 +378,7 @@ def suite(file):
             if not isinstance(job.get('tool'),str) or not job['tool']:raise ValueError('missing tool')
             name=job['tool']
             if ('data' in job)==('file' in job):raise ValueError('choose exactly one evidence source')
-            d=job['data'] if 'data' in job else json.loads(path(job['file']).read_text(encoding='utf-8-sig'))
+            d=job['data'] if 'data' in job else read_evidence(path(job['file']))
             status,v=summarize(name,d,path)
             json.dumps(v,allow_nan=False)
             if set(job)-{'data','file','tool','limits','minimums','maximums','name','id','description'}:raise ValueError('unknown check option')

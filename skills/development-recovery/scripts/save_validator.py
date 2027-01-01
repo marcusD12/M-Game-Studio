@@ -24,12 +24,17 @@ def rows(x, empty=False):
 
 def analyze(d):
     issues=[]; ver=integer(d['version']);keys=[label(k) for k in rows(d['required'])]
+    nullable={label(k) for k in rows(d.get('nullable',[]),True)}
+    seen=set()
     for c in rows(d['cases']):
         a=c['actual']; b=c['expected']; name=label(c['id'])
+        if name in seen:raise ValueError('duplicate save case')
+        seen.add(name)
+        json.dumps([a,b],allow_nan=False)
         if not isinstance(a,dict) or not isinstance(b,dict) or not b: raise ValueError('invalid case')
         if type(a.get('version'))!=int or a['version']!=ver: issues.append([name,'version'])
         for k in sorted(set(keys)|set(b)):
-            if k not in a or (a[k] is None and k not in d.get("nullable",[])) or (k in b and json.dumps(a[k],sort_keys=True)!=json.dumps(b[k],sort_keys=True)):issues.append([name,k])
+            if k not in a or (a[k] is None and k not in nullable) or (k in b and json.dumps(a[k],sort_keys=True)!=json.dumps(b[k],sort_keys=True)):issues.append([name,k])
     return dict(ok=not issues,issues=issues)
 
 if __name__ == '__main__':

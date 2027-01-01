@@ -3,6 +3,9 @@
 <button onclick="test().then(x=>document.querySelector('pre').textContent=JSON.stringify(x.counts))">Check mix</button><pre></pre>
 <script>
 async function test(){
+ const probe=new OfflineAudioContext(2,24000,48000),kit=await creekSound(probe),initial=Creek.fresh();
+ initial.inside=true;kit.tick(initial,.1);kit.reset();await probe.startRendering();
+ if(Math.abs(kit.weather.gain.value-1)>.001)throw Error('Stale cabin automation');
  const c=new OfflineAudioContext(2,720000,48000),a=await creekSound(c),s=Creek.fresh();
  for(let i=0;i<1800;i++){Creek.step(s,Creek.demo(i));a.tick(s,i/120)}
  a.master.gain.setValueAtTime(1,14.4);a.master.gain.linearRampToValueAtTime(0,14.98);

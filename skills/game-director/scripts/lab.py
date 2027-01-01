@@ -15,7 +15,7 @@ def lab(repeats,judge):
         yield ('synthetic pads',probe==dict(polled=True,before=[],devices=[0,1,2,3]),probe)
         for rep in range(repeats):
             for form in ('raw','normalized'):
-                for mode in ('clean','duplicate','diverge'):
+                for mode in ('clean','retry','duplicate','diverge'):
                     ps={}
                     with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sock:
                         sock.bind(('127.0.0.1',0))
@@ -30,8 +30,10 @@ def lab(repeats,judge):
                         events=[json.loads(l[6:]) for l in logs['host'].splitlines() if l.startswith('EVENT ')]
                         data=dict(states=states,events=events)
                         actual=judge(data)
-                        expected={'clean':'pass','duplicate':'event_error','diverge':'disagree'}[mode]
-                        yield (f'{rep+1} {form} {mode}',actual==expected,dict(expected=expected,observed=actual,evidence=data))
+                        retries={line for line in logs['host'].splitlines() if line.startswith('RETRY ')}
+                        if mode=='retry' and len(retries)!=3:raise RuntimeError('missing peer retry evidence')
+                        expected={'clean':'pass','retry':'pass','duplicate':'event_error','diverge':'disagree'}[mode]
+                        yield (f'{rep+1} {form} {mode}',actual==expected,dict(expected=expected,observed=actual,retrying_peers=len(retries),evidence=data))
                     finally:
                         for proc in ps.values():
                             if proc.poll() is None:proc.kill();proc.wait()

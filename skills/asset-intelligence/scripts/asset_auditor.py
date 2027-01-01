@@ -24,14 +24,19 @@ def rows(x, empty=False):
 
 def analyze(d):
     inv=set(label(x) for x in rows(d['available'],True)); limit=integer(d['max_bytes'],0); seen=set(); issues=[]
+    total=0
     for a in rows(d['assets']):
         k=label(a['path'])
         if k in seen: issues.append([k,'duplicate'])
         seen.add(k)
         if k not in inv: issues.append([k,'missing'])
         if not isinstance(a.get('license'),str) or not a['license'].strip(): issues.append([k,'rights unclear'])
-        if integer(a['bytes'],0)>limit: issues.append([k,'over budget'])
-    return dict(ok=not issues,issues=issues)
+        size=integer(a['bytes'],0)
+        total+=size
+        if size>limit: issues.append([k,'over budget'])
+    if 'total_budget_bytes' in d and total>integer(d['total_budget_bytes'],0):
+        issues.append(['inventory','over total budget'])
+    return dict(ok=not issues,issues=issues,total_bytes=total)
 
 if __name__ == '__main__':
     if len(sys.argv)!=2:

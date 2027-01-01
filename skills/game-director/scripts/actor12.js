@@ -13,6 +13,8 @@ async function fieldVoices(ctx,output=ctx.destination,takes=globalThis.CreekTake
    if(type==='calm'){alert=false;return false}
    if(id==null||dead||previous.has(type+':'+id)||(type==='aggro'&&alert)||(type==='hit'&&!opts.confirmed))return false;
    if(!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite))throw Error('Invalid emitter');
+   if(opts.at!==undefined&&(!Number.isFinite(opts.at)||opts.at<0))throw Error('Invalid cue time');
+   if(opts.wall!==undefined&&!Number.isFinite(opts.wall))throw Error('Invalid obstruction');
    const name=type==='idle'?'idleAnimal':type==='footstep'?'boot'+(foot++%7):type;
    if(!Object.hasOwn(clips,name))return false;
    if(type==='death')dead=true;

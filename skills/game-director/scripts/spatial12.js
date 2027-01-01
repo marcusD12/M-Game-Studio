@@ -58,6 +58,16 @@ async function creekSound(ctx,takes=globalThis.CreekTakes){
    ramp(idle.a.playbackRate,.87+.00013*s.rpm,t);
   }
  }
- function reset(){for(const a of live)a.stop();live.clear();idle=null;last=-1;boot=0;spinTime=-10}
+ function reset(){
+  const now=ctx.currentTime;
+  for(const a of live)a.stop(now);
+  live.clear();
+  // Clear automation left by a prior cabin, even when scheduled in advance.
+  for(const [param,value] of [[weather.gain,1],[cabin.frequency,18500]]){
+   param.cancelScheduledValues(now);
+   param.setValueAtTime(value,now);
+  }
+  idle=pull=stream=null;last=-1;boot=0;spinTime=-10;
+ }
  return {tick,reset,counts,master,weather,fx,mute:v=>ramp(master.gain,v?0:1,ctx.currentTime,.012)};
 }

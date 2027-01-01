@@ -5,7 +5,8 @@ var role=args[0]
 var port=int(args[1])
 var mode=args[2]
 var sent=false
-var received=0
+var requests={}
+var acknowledgements={}
 var count=0
 func _initialize():
     var err
@@ -29,13 +30,19 @@ func _process(_dt):
         return false
     if role!="host" and not sent:
         sendmsg(1,{"request":"finish","player":role})
+        if mode=="retry":
+            sendmsg(1,{"request":"finish","player":role})
         sent=true
     while peer.get_available_packet_count()>0:
+        var sender=peer.get_packet_peer()
         var data=JSON.parse_string(peer.get_packet().get_string_from_utf8())
         if role=="host":
             if data.has("request"):
-                received+=1
-                if received==3:
+                if requests.has(sender):
+                    print("RETRY ", sender)
+                    continue
+                requests[sender]=true
+                if requests.size()==3:
                     var score=0
                     for i in range(2 if mode=="duplicate" else 1):
                         score+=1
@@ -43,9 +50,9 @@ func _process(_dt):
                     var state={"points":score,"round":"r1"}
                     print("STATE ",JSON.stringify(state))
                     sendmsg(0,state)
-            else:
-                received+=1
-                if received==6:quit()
+            elif data.has("ack") and requests.has(sender):
+                acknowledgements[sender]=true
+                if acknowledgements.size()==3:quit()
         else:
             if mode=="diverge" and role=="c3": data.points+=1
             if args[3]=="normalized":data.points=int(data.points)
